@@ -1,0 +1,21 @@
+{
+  "keep": [
+    {
+      "short": "a seat can be gone at confirm",
+      "screens": ["rooms"],
+      "full": "a seat counted as free can be taken before the reader confirms",
+      "zone": "rooms/list"
+    },
+    {
+      "short": "or the seat is released",
+      "screens": ["seats", "book", "booking"],
+      "full": "a booking with no check-in by the end of its window is released and counted as missed",
+      "ref": "check_in"
+    }
+  ],
+  "forbid": ["TBD", "lorem ipsum", "Study hall"],
+  "one_word": [
+    {"word": "book", "not": ["reserve", "reservation"]},
+    {"word": "reader", "not": ["user", "patron"]}
+  ]
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<style>{{css}}</style>
+</head>
+<body>
+<header class="bar"><a class="doc-title" href="#"></a><nav id="nav"></nav><label class="toggle"><input type="checkbox" id="positions"><span></span></label></header>
+<main id="app"></main>
+<dialog id="note" aria-labelledby="note-title"><div class="dialog-bar"><span></span><button type="button"></button></div><div id="note-body"></div></dialog>
+<script type="application/json" id="wf-data">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "bookings-booked",
+  "title": "My bookings · seat booked",
+  "mode": "state",
+  "state_of": "bookings",
+  "purpose": "Show the booking just made at the top of the list, with the time to check in by.",
+  "world": {"bookings.0.when": "upcoming"},
+  "patch": [
+    {"before": "booking_table", "add": {"status": "{{bookings.0.id}} booked · check in by {{bookings.0.check_in_by}}", "glyph": "done"}}
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "book-a-seat": {
+    "title": "Booking a seat and taking it up",
+    "intro": "From wanting a seat to sitting in it. The reader acts in the first lane, the service in the second, the desk in the third.",
+    "lanes": [
+      {"title": "Reader", "cells": ["want", "choose", "pick", null, "confirm", null, null, "arrive", null, "seated"]},
+      {"title": "Service", "cells": [null, null, null, "hold", null, "still", "book", "remind", "release", "freed"]},
+      {"title": "Desk", "cells": [null, null, null, null, null, "card", null, "bookings", "checkin"]}
+    ],
+    "nodes": {
+      "want": {
+        "kind": "start",
+        "label": "Wants a seat today",
+        "own": ["Where the process is taken to start"]
+      },
+      "choose": {
+        "label": "Chooses a room and a time block",
+        "what": "The reader compares the rooms by their free seats and settles on the block to come for.",
+        "sources": [
+          {"id": "booking-policy", "supports": "Seats are booked in blocks of 30 minutes.",
+           "limit": "Says nothing about how a block is chosen on a screen."}
+        ]
+      },
+      "pick": {
+        "label": "Picks a free seat",
+        "what": "One seat is picked on the plan of the room. A seat that is taken cannot be picked.",
+        "own": ["Picking on a plan and not from a list"]
+      },
+      "hold": {
+        "label": "Holds the seat for 15 minutes",
+        "what": "While the hold runs, the seat shows as taken to every other reader.",
+        "sources": [
+          {"id": "service-brief", "supports": "A seat chosen online is kept for 15 minutes before it must be confirmed.",
+           "limit": "The brief sets the length, not what the reader is shown while it runs."}
+        ]
+      },
+      "confirm": {
+        "label": "Confirms with the library card",
+        "what": "The reader gives the card number and confirms before the hold runs out.",
+        "sources": [
+          {"id": "booking-policy", "supports": "A booking is made on a valid library card.",
+           "limit": "Does not say at which step the card is asked for."}
+        ],
+        "own": ["Asking for the card last"]
+      },
+      "still": {
+        "kind": "decision",
+        "label": "Card valid and seat still held?",
+        "what": "Both have to be true at the moment of confirming, not when the seat was picked.",
+        "own": ["One check for both conditions"]
+      },
+      "card": {
+        "kind": "external",
+        "label": "Library card system",
+        "what": "Answers whether a card number is valid. The library runs it, not this service.",
+        "sources": [
+          {"id": "branch-visit", "supports": "The desk checks a card against the library's own system.",
+           "limit": "Seen at one branch; how the service would ask it is not known."}
+        ]
+      },
+      "book": {
+        "label": "Records the booking",
+        "what": "The seat is the reader's from now to the end of the block, unless it is released.",
+        "sources": [
+          {"id": "service-brief", "supports": "A confirmed seat is a booking under the reader's card.",
+           "limit": "Does not say what is stored with it."}
+        ]
+      },
+      "remind": {
+        "label": "Sends a reminder",
+        "status": "optional",
+        "what": "Fifteen minutes before the block starts, to a reader who asked for it.",
+        "own": ["Proposed; the brief does not ask for it"]
+      },
+      "bookings": {
+        "kind": "store",
+        "label": "Bookings",
+        "what": "Every booking with its seat, its block and whether the reader has checked in.",
+        "own": ["Assumed: one store that the service and the desk both read"]
+      },
+      "arrive": {
+        "label": "Comes to the desk in the check-in window",
+        "what": "The window runs from 15 minutes before the start of the block to 15 minutes after it.",
+        "sources": [
+          {"id": "booking-policy", "supports": "Check-in opens 15 minutes before the start and closes 15 minutes after it.",
+           "limit": "Does not say what happens to a reader who comes earlier."}
+        ]
+      },
+      "checkin": {
+        "label": "Checks the reader in",
+        "what": "The desk finds the booking under the card and marks it as checked in.",
+        "sources": [
+          {"id": "branch-visit", "supports": "Check-in is done at the desk, with the card.",
+           "limit": "One branch on one day."}
+        ]
+      },
+      "seated": {
+        "kind": "end",
+        "label": "Seat taken up",
+        "own": ["Where the process is taken to end"]
+      },
+      "release": {
+        "label": "Releases the seat",
+        "what": "A booking with no check-in by the end of its window is given up, and the seat can be booked again.",
+        "sources": [
+          {"id": "desk-log", "supports": "Seats were given away after a missed check-in.",
+           "limit": "The log shows that it happened, not after how many minutes."}
+        ]
+      },
+      "freed": {
+        "kind": "end",
+        "label": "Seat free again",
+        "own": ["The second way the process ends"]
+      }
+    },
+    "edges": [
+      ["want", "choose"],
+      ["choose", "pick"],
+      ["pick", "hold"],
+      ["hold", "confirm"],
+      ["confirm", "still"],
+      {"from": "still", "to": "book", "label": "Yes", "own": ["Booking straight after the check"]},
+      {"from": "still", "to": "pick", "label": "No", "condition": "Not held, or card refused",
+       "own": ["Proposed: back to the plan, with the seat free again"]},
+      ["still", "card", "Asks"],
+      ["book", "arrive"],
+      {"from": "book", "to": "remind", "label": "If wanted", "status": "optional"},
+      ["book", "bookings", "Saves"],
+      ["arrive", "checkin"],
+      {"from": "bookings", "to": "release", "label": "No check-in", "condition": "15 minutes after the start",
+       "sources": [
+         {"id": "booking-policy", "supports": "A seat with no check-in by the end of the window is released.",
+          "limit": "Does not say who or what releases it."}
+       ]},
+      ["bookings", "checkin", "Booking found"],
+      ["release", "freed"],
+      ["checkin", "seated"]
+    ],
+    "groups": [
+      {"title": "While the hold runs", "nodes": ["hold", "confirm", "still"]}
+    ]
+  }
+}

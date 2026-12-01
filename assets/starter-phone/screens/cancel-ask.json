@@ -1,0 +1,25 @@
+{
+  "id": "cancel-ask",
+  "title": "Cancel booking?",
+  "mode": "dialog",
+  "base": "bookings",
+  "on": "phone-ios",
+  "purpose": "Make sure a seat is not given up by a slip of the thumb.",
+  "zones": [
+    {"key": "message", "title": "Message", "why": "Which booking is meant, since the screen behind is dimmed."},
+    {"key": "choices", "title": "Choices", "why": "Each button says what it does. Keeping the booking is the solid one and the last: the choice that loses nothing is the default."}
+  ],
+  "links": [
+    {"label": "Cancel booking", "target": "bookings-cancelled", "zone": "choices"}
+  ],
+  "content": {
+    "message": [
+      {"text": "Cancel this booking?", "bold": true},
+      {"para": "{{bookings.1.room}}, seat {{bookings.1.seat}} · {{bookings.1.date}}, {{bookings.1.time}}", "size": "sub", "tone": "mid"}
+    ],
+    "choices": {"choices": [
+      {"button": "Cancel booking", "ref": "cancel_booking", "links": ["Cancel booking"]},
+      {"button": "Keep booking", "primary": true, "dismiss": true}
+    ]}
+  }
+}

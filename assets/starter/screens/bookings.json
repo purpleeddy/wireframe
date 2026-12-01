@@ -1,0 +1,62 @@
+{
+  "id": "bookings",
+  "title": "My bookings",
+  "mode": "page",
+  "purpose": "See what is booked, what state each booking is in, and whether more can be booked.",
+  "zones": [
+    {"key": "header", "rect": [0, 0, 100, 7], "title": "Header", "why": "The way back to the rooms, and whose bookings these are.", "edge": "bottom", "align": "center"},
+    {"key": "status", "rect": [0, 7, 100, 8], "title": "Booking status", "why": "Above the list, because a blocked reader has to learn that before trying to book.", "edge": "bottom", "align": "center"},
+    {"key": "list", "rect": [0, 15, 100, 85], "title": "Bookings", "why": "Upcoming bookings first; past ones are a tab away."}
+  ],
+  "links": [
+    {"label": "Rooms", "target": "rooms", "zone": "header"},
+    {"label": "Open booking", "target": "booking", "zone": "list"}
+  ],
+  "content": {
+    "header": {"row": [
+      {"use": "back", "with": {"label": "Rooms", "ref": "back_rooms"}},
+      {"title": "My bookings"},
+      {"spacer": "fill"},
+      {"use": "account"}
+    ]},
+    "status": {"row": [
+      {"band": "Booking", "value": "Open", "clauses": [
+        "Active bookings: {{count(bookings, when=upcoming)}} of {{policy.max_active}}",
+        "Missed check-ins: {{count(bookings, state=Missed)}} of {{policy.max_missed}}"
+      ], "w": "hug", "ref": "booking_band"},
+      {"icon": "info", "tone": "mid", "name": "missed_info", "ref": "missed_rule"}
+    ], "gap": 8},
+    "list": [
+      {"tabs": [
+        "Upcoming ({{count(bookings, when=upcoming)}})",
+        "Past ({{count(bookings, when=past)}})"
+      ], "selected": 0},
+      {"table": [
+        {"head": "Booking", "w": "fill"},
+        {"head": "Date", "w": 150},
+        {"head": "Time", "w": 140},
+        {"head": "State", "w": 150},
+        {"head": "Check in", "w": 150},
+        {"head": "", "w": 100},
+        {"head": "", "w": 90, "align": "end"}
+      ],
+      "rows": [
+        {"each": "bookings", "where": {"when": "upcoming"}, "as": "b", "do": [
+          {"t": "{{b.room}} · seat {{b.seat}}", "b": "{{b.id}}", "bold": true},
+          "{{b.date}}",
+          "{{b.time}}",
+          {"status": "{{b.state}}", "glyph": "{{b.glyph}}"},
+          "By {{b.check_in_by}}",
+          {"button": "Cancel", "small": true},
+          {"link": "Open", "arrow": true}
+        ]}
+      ],
+      "elements": [
+        {"ref": "booking_row", "row": 0, "links": ["Open booking"]},
+        {"ref": "booking_state", "col": 3}
+      ],
+      "name": "booking_table",
+      "foot": "{{count(bookings, when=upcoming)}} bookings · soonest first"}
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "booking-history",
+  "title": "Booking · history",
+  "mode": "view",
+  "state_of": "booking",
+  "purpose": "Trace how a booking came to its present state.",
+  "patch": [
+    {"set": "tabs", "props": {"selected": 1}},
+    {"zone": "main", "content": [
+      {"table": [
+        {"head": "When", "w": 190},
+        {"head": "Change", "w": 160},
+        {"head": "Detail", "w": "fill"},
+        {"head": "By", "w": 130}
+      ],
+      "rows": [
+        {"each": "events", "where": {"booking": "{{bookings.1.id}}"}, "as": "e", "do": [
+          "{{e.at}}",
+          {"t": "{{e.what}}", "bold": true},
+          "{{e.detail}}",
+          "{{e.by}}"
+        ]}
+      ],
+      "ref": "history_table",
+      "foot": "{{count(events, booking=$bookings.1.id)}} changes · oldest first"}
+    ]}
+  ]
+}

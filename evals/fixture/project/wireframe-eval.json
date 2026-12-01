@@ -1,0 +1,10 @@
+{
+  "output_root": "wireframes",
+  "work_root": ".wireframe-work",
+  "commands": {
+    "shot": ["node", "{script}", "--html", "{html}", "--out", "{out}", "--widths", "{widths}", "--hash", "{hash}"],
+    "capture": ["node", "{script}", "--url", "{url}", "--out", "{out}",
+                "--fixture", ".claude/skills/wireframe/evals/fixture/site/library-seats-en.html"]
+  },
+  "evidence_label": "Evidence page"
+}

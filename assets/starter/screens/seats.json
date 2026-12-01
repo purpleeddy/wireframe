@@ -1,0 +1,107 @@
+{
+  "id": "seats",
+  "title": "Seats of a room",
+  "mode": "page",
+  "purpose": "Pick one seat in a room for one time block and hold it.",
+  "zones": [
+    {"key": "header", "rect": [0, 0, 100, 7], "title": "Header", "why": "The way back to the room list, and which room this is.", "edge": "bottom", "align": "center"},
+    {"key": "when", "rect": [0, 7, 100, 13], "title": "When", "why": "Above the map, because the time block decides which seats the map can offer.", "edge": "bottom", "align": "center"},
+    {"key": "map", "rect": [0, 20, 62, 80], "title": "Seat map", "why": "The widest zone: the reader chooses by position in the room.", "edge": "right"},
+    {"key": "pick", "rect": [62, 20, 38, 80], "title": "Your pick", "why": "Beside the map, so the held seat and the booking action stay in view while other seats are tried."}
+  ],
+  "links": [
+    {"label": "Rooms", "target": "rooms", "zone": "header"},
+    {"label": "My bookings", "target": "bookings", "zone": "header"},
+    {"label": "Book seat", "target": "book", "zone": "pick", "condition": "A seat is picked"}
+  ],
+  "content": {
+    "header": {"row": [
+      {"use": "back", "with": {"label": "Rooms", "ref": "back_rooms"}},
+      {"title": "{{rooms.1.name}}"},
+      {"text": "Floor {{rooms.1.floor}} · {{rooms.1.noise}}", "tone": "mute"},
+      {"spacer": "fill"},
+      {"link": "My bookings ({{count(bookings, when=upcoming)}})", "ref": "nav_bookings", "links": ["My bookings"]},
+      {"rule": "hair"},
+      {"use": "account"}
+    ]},
+    "when": {"row": [
+      {"field": "{{view.date}}", "label": "Date", "icon": "date", "w": 160, "ref": "date_field"},
+      {"col": [
+        {"text": "Start · 30-minute blocks", "size": 11, "bold": true, "tone": "mid"},
+        {"segmented": [{"each": "slots", "as": "s", "do": "{{s.time}}"}], "selected": "{{view.slot}}", "cell": 58, "ref": "slot_strip"}
+      ], "gap": 2, "w": "hug"},
+      {"col": [
+        {"text": "Length", "size": 11, "bold": true, "tone": "mid"},
+        {"segmented": ["30 min", "1 hour", "2 hours"], "selected": "2 hours", "ref": "block_length"}
+      ], "gap": 2, "w": "hug"},
+      {"spacer": "fill"},
+      {"col": [
+        {"row": [
+          {"text": "{{count(seats, room=$rooms.1.id, slot=$view.slot, taken=false)}}", "size": 16, "bold": true},
+          {"text": "of {{count(seats, room=$rooms.1.id, slot=$view.slot)}} seats free"}
+        ], "gap": 6},
+        {"text": "{{view.slot}}–{{view.until}} · as of {{view.as_of}}", "size": 11, "tone": "mute"}
+      ], "gap": 0, "align": "end", "w": "hug"}
+    ], "align": "bottom", "gap": 20},
+    "map": {"col": [
+      {"row": [
+        {"label": "Seat map"},
+        {"spacer": "fill"},
+        {"text": "Outlined = free · grey = taken · solid = your pick", "size": 11, "tone": "mute"}
+      ]},
+      {"spacer": 18},
+      {"label": "Window side"},
+      {"grid": [
+        {"each": "seats", "where": {"room": "{{rooms.1.id}}", "slot": "{{view.slot}}"}, "as": "s",
+         "do": {"button": "{{s.seat}}", "selected": "{{s.picked}}", "disabled": "{{s.taken}}"}}
+      ], "columns": 6, "gap": 10, "w": 410, "name": "seat_map", "ref": "seat_map"},
+      {"label": "Entrance"},
+      {"spacer": 18},
+      {"limit": "Seat map: as of {{view.as_of}} · a free seat can be gone at confirm", "for": "seat_map"},
+      {"spacer": "fill"},
+      {"rule": "hair"},
+      {"row": [
+        {"col": [
+          {"label": "This room"},
+          {"kv": [
+            ["Noise", {"level": "{{rooms.1.noise}}", "step": "{{rooms.1.noise_step}}"}],
+            ["Closes", "{{rooms.1.closes}}"]
+          ]}
+        ]},
+        {"col": [
+          {"label": "Seats"},
+          {"kv": [
+            ["Window side", "1–6"],
+            ["With a socket", "1–6 and 13–18"]
+          ]}
+        ]}
+      ]}
+    ], "align": "center"},
+    "pick": [
+      {"label": "Your pick"},
+      {"each": "seats", "where": {"room": "{{rooms.1.id}}", "slot": "{{view.slot}}", "picked": true}, "as": "p",
+       "do": {"col": [
+         {"row": [
+           {"text": "Seat {{p.seat}}", "size": 16, "bold": true},
+           {"spacer": "fill"},
+           {"status": "Held until {{view.hold_until}}", "glyph": "progress"}
+         ]},
+         {"kv": [
+           ["Room", "{{rooms.1.name}}"],
+           ["Floor", "{{rooms.1.floor}}"],
+           ["Place", "{{p.place}}"],
+           ["Power", "{{p.power}}"],
+           ["Date", "{{view.date}}"],
+           ["Time", "{{view.slot}}–{{view.until}}"]
+         ]}
+       ], "ref": "seat_pick"}},
+      {"rule": "hair"},
+      {"limit": "Check-in: by {{view.check_in_by}} or the seat is released", "for": "book_button", "ref": "check_in"},
+      {"spacer": "fill"},
+      {"row": [
+        {"spacer": "fill"},
+        {"button": "Book seat", "primary": true, "name": "book_button", "ref": "book_seat", "links": ["Book seat"]}
+      ]}
+    ]
+  }
+}

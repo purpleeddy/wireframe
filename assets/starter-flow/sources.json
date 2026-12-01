@@ -1,0 +1,26 @@
+{
+  "branch-visit": {
+    "title": "Notes from a branch visit, March",
+    "type": "observed",
+    "location": "notes/branch-visit.md",
+    "lines": "12-18"
+  },
+  "booking-policy": {
+    "title": "The library's published booking rules",
+    "type": "documented",
+    "location": "sources/booking-policy.md",
+    "lines": "4-31"
+  },
+  "service-brief": {
+    "title": "Accepted brief for the booking service",
+    "type": "contract",
+    "location": "notes/service-brief.md",
+    "lines": "8-22"
+  },
+  "desk-log": {
+    "title": "Front-desk log of released seats, spring term",
+    "type": "observed",
+    "location": "sources/desk-log.md",
+    "lines": "2-41"
+  }
+}

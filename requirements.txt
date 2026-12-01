@@ -1,0 +1,4 @@
+# The engine (scripts/wireframe.py) needs Pillow only; the rest is the standard library (Python 3.9+).
+# 10.1 is the first release whose ImageFont.truetype takes a fractional size, which the raster pass uses.
+# Pillow's PyPI wheels carry FreeType with Brotli, which the pinned WOFF2 faces need.
+Pillow>=10.1

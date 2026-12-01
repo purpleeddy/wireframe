@@ -1,0 +1,109 @@
+{
+  "title": "Library seat booking",
+  "locale": "en",
+  "date": "2026-05-12",
+  "data": "fictional",
+  "formats": ["screens"],
+  "app": {
+    "entries": [
+      {"key": "launch", "kind": "launch", "target": "rooms"}
+    ]
+  },
+  "outline": {
+    "screens": {
+      "intro": "A reader finds a room, picks a seat for a time block, books it and checks the booking later.",
+      "groups": [
+        {
+          "id": "find",
+          "title": "Find a seat",
+          "note": "Rooms first, then the seats of one room for one time block.",
+          "boards": [
+            {"screen": "rooms", "caption": "Tue 12 May, 13:58 · every room of the Central branch with its free seats at 14:00"},
+            {"screen": "seats", "caption": "Reading room B at 14:00 · seat 14 picked and held"}
+          ],
+          "details": ["seats-full"]
+        },
+        {
+          "id": "book",
+          "title": "Book it",
+          "note": "The sheet opens over the seat map, so the reader still sees which seat is being booked.",
+          "boards": [
+            {"screen": "book", "caption": "Seat 14 held until 14:13 · the booking is not made until it is confirmed"}
+          ],
+          "details": ["bookings-booked"]
+        },
+        {
+          "id": "manage",
+          "title": "Check a booking",
+          "note": "The list of bookings, then one booking with its two tabs.",
+          "boards": [
+            {"screen": "bookings", "caption": "Three upcoming bookings · the next one first"},
+            {
+              "screen": "booking",
+              "caption": "Booking BK-2038 · Wed 13 May",
+              "strip": {
+                "label": "The two tabs of a booking",
+                "cells": [
+                  {"screen": "booking", "label": "Details", "note": "What was booked and how to check in"},
+                  {"screen": "booking-history", "label": "History", "note": "Every change to this booking"}
+                ]
+              }
+            }
+          ],
+          "details": ["bookings-rule", "bookings-cancelled"]
+        }
+      ]
+    },
+    "board": {
+      "screens": ["seats"]
+    },
+    "walkthrough": {
+      "intro": "Two tasks from start to finish. Each step shows the screen and the action that leads to the next one.",
+      "scenarios": ["book-a-seat", "cancel-a-booking"]
+    },
+    "sitemap": {
+      "intro": "Where each page, sheet and state of the service stands. A name unfolds what it is for.",
+      "nodes": [
+        {"screen": "rooms", "nodes": [
+          {"screen": "seats", "nodes": [
+            {"screen": "book"},
+            {"screen": "seats-full", "label": "Block full"}
+          ]}
+        ]},
+        {"screen": "bookings", "nodes": [
+          {"screen": "booking", "label": "Booking", "nodes": [
+            {"screen": "booking-history", "label": "History"}
+          ]},
+          {"screen": "bookings-rule", "label": "Missed check-in rule"},
+          {"screen": "bookings-booked", "label": "Seat booked"},
+          {"screen": "bookings-cancelled", "label": "Booking cancelled"}
+        ]},
+        {"label": "Account", "kind": "page", "note": "Library card, reminders and signing out. Planned: no frame is drawn yet."}
+      ]
+    },
+    "wireflow": {
+      "intro": "Both tasks on one map. An arrow starts at the control that is pressed and ends on the screen that follows.",
+      "maps": [
+        {
+          "id": "book-and-check",
+          "title": "Book a seat, then check the booking",
+          "intro": "The first lane books a seat, the second looks a booking up. States and views sit below the screen they belong to.",
+          "lanes": [
+            {"title": "Book a seat", "cells": [{"entry": "launch"}, "rooms", "seats", "book", "bookings-booked"]},
+            {"title": "Check a booking", "cells": [null, "bookings", "booking", "bookings-cancelled"]},
+            {"title": "Other states and views", "cells": [null, "bookings-rule", "seats-full", "booking-history"]}
+          ],
+          "edges": [
+            ["rooms", "Open room"],
+            ["rooms", "My bookings"],
+            ["seats", "Book seat"],
+            ["book", "Confirm booking"],
+            ["bookings", "Open booking"],
+            ["booking", "Cancel booking"],
+            ["booking", "History"]
+          ]
+        }
+      ]
+    }
+  }
+}

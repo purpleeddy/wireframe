@@ -1,0 +1,18 @@
+{
+  "id": "rooms-loading",
+  "title": "Rooms · loading",
+  "mode": "state",
+  "state_of": "rooms",
+  "purpose": "Hold the shape of the list while the rooms are fetched, so nothing jumps when they arrive.",
+  "hide": {
+    "Open room": "No row can be opened before the list arrives.",
+    "Open next booking": "The booking is not known before the list arrives."
+  },
+  "patch": [
+    {"zone": "list", "content": [
+      {"panel": [{"skeleton": "text", "count": 2}], "pad": 12},
+      {"skeleton": "text", "count": 1, "w": 96},
+      {"skeleton": "list", "count": 6, "lead": "tile"}
+    ]}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "book",
+  "title": "Book seat",
+  "mode": "sheet",
+  "base": "seats",
+  "purpose": "Confirm the held seat with the few details the library needs.",
+  "zones": [
+    {"key": "head", "rect": [0, 0, 100, 10], "title": "Sheet header", "why": "Names the task and offers the way out.", "edge": "bottom", "align": "center"},
+    {"key": "form", "rect": [0, 10, 100, 78], "title": "Booking details", "why": "The seat first, as a check, then only what the reader can still change."},
+    {"key": "actions", "rect": [0, 88, 100, 12], "title": "Actions", "why": "At the bottom edge with the committing action last, where the reading of the form ends.", "edge": "top", "align": "center"}
+  ],
+  "links": [
+    {"label": "Close", "target": "seats", "zone": "head"},
+    {"label": "Cancel", "target": "seats", "zone": "actions"},
+    {"label": "Confirm booking", "target": "bookings-booked", "zone": "actions"}
+  ],
+  "content": {
+    "head": {"row": [
+      {"title": "Book seat"},
+      {"spacer": "fill"},
+      {"icon": "close", "ref": "sheet_close", "links": ["Close"]}
+    ], "ref": "sheet_header"},
+    "form": [
+      {"label": "Seat"},
+      {"each": "seats", "where": {"room": "{{rooms.1.id}}", "slot": "{{view.slot}}", "picked": true}, "as": "p",
+       "do": {"col": [
+         {"text": "{{rooms.1.name}} · seat {{p.seat}}", "size": 13, "bold": true},
+         {"kv": [
+           ["Date", "{{view.date}}"],
+           ["Time", "{{view.slot}}–{{view.until}}"],
+           ["Place", "{{p.place}}"]
+         ]}
+       ], "ref": "booked_seat"}},
+      {"rule": "hair"},
+      {"label": "Length"},
+      {"row": [
+        {"radio": "30 min"},
+        {"radio": "1 hour"},
+        {"radio": "2 hours", "on": true}
+      ], "gap": 24, "ref": "length_choice"},
+      {"rule": "hair"},
+      {"field": "{{reader.card}}", "label": "Library card", "mono": true, "w": 200, "ref": "card_field"},
+      {"checkbox": "Remind me {{policy.hold_minutes}} minutes before", "on": true, "ref": "reminder"},
+      {"textarea": "", "label": "Note for staff", "placeholder": "Optional", "rows": 3, "ref": "staff_note"},
+      {"limit": "Check-in: by {{view.check_in_by}} or the seat is released", "for": "confirm", "ref": "check_in"}
+    ],
+    "actions": {"row": [
+      {"status": "Seat held until {{view.hold_until}}", "glyph": "progress"},
+      {"spacer": "fill"},
+      {"button": "Cancel", "ref": "sheet_cancel", "links": ["Cancel"]},
+      {"button": "Confirm booking", "primary": true, "name": "confirm", "ref": "confirm_booking", "links": ["Confirm booking"]}
+    ]}
+  }
+}

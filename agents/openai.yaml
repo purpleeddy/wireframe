@@ -1,0 +1,3 @@
+# Explicit invocation only, matching Claude Code's disable-model-invocation.
+policy:
+  allow_implicit_invocation: false

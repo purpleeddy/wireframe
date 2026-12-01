@@ -1,0 +1,6 @@
+local/
+__pycache__/
+node_modules/
+*.pyc
+.wireframe-work/
+wireframes/

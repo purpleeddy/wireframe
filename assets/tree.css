@@ -1,0 +1,34 @@
+/* A tree: drawn at its own size, scrolled sideways in a narrow window. Lines are the divider
+   grey, since the labels are the content; the fold box is the one control and is outlined.
+   The page of a tree by level is as wide as the build lets the tree grow; the script gives
+   the block of the controls and the tree one width, so both end at the same edge. */
+.document.fills{max-width:calc(var(--fill)*1px + 56px)}
+.tree-fit{max-width:100%}
+.tree-scroll{overflow:auto;max-width:100%}
+.tree{display:block;font-family:var(--sans)}
+.tree text{fill:var(--ink)}
+.tree .head{fill:var(--mid);font-weight:700}
+.tree .branch{font-weight:700}
+.tree .quiet{fill:var(--mute)}
+.tree .rule{stroke:var(--hair);fill:none}
+.tree .wire{stroke:var(--rule);fill:none}
+.tree .note{fill:var(--mid)}
+.tree a.go text{text-decoration:underline}
+.tree .fold{cursor:pointer}
+.tree .fold rect{fill:var(--paper);stroke:var(--mid)}
+.tree .fold .reach{fill:transparent;stroke:none}
+.tree .fold path{stroke:var(--ink);stroke-width:1.5;fill:none}
+.tree .fold:hover rect{stroke:var(--ink)}
+.tree .fold:hover .reach{stroke:none}
+.tree a{cursor:pointer;outline:none}
+.tree .bg{fill:transparent}
+.tree .bar{fill:none}
+.tree a:hover .bg{fill:var(--soft)}
+.tree a.found .bg{fill:var(--sel)}
+.tree a.found .bar{fill:var(--ink)}
+.tree a.found .quiet{fill:var(--mid)}
+.tree a.tn:focus-visible{outline:none}
+.tree a:focus-visible .bg{stroke:var(--ink);stroke-width:2}
+.fold .outline,.fold .outline ul{list-style:disc;margin:4px 0 0;padding-left:20px}
+.fold .outline li{display:list-item;padding:2px 0;border:0;font-size:var(--s13)}
+@media print{.tree-scroll{overflow:visible}.tree .fold{display:none}}

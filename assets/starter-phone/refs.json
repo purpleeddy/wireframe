@@ -1,0 +1,261 @@
+{
+  "tab_rooms": {
+    "label": "Rooms tab",
+    "kind": "navigation",
+    "purpose": "Starts a search for a seat from anywhere in the app."
+  },
+  "tab_bookings": {
+    "label": "Bookings tab",
+    "kind": "navigation",
+    "purpose": "Keeps the reader's own bookings one tap away. It carries no count: bookings to come need no attention."
+  },
+  "room_search": {
+    "label": "Search rooms",
+    "kind": "navigation",
+    "purpose": "Finds a room by name when the reader already knows where they want to sit.",
+    "convention": "search-field"
+  },
+  "search_cancel": {
+    "label": "Cancel",
+    "kind": "action",
+    "purpose": "Closes the search and gives the whole list back, with the filters as they were.",
+    "convention": "cancel"
+  },
+  "room_filters": {
+    "label": "Filters",
+    "kind": "control",
+    "purpose": "Sets the day, the start and the length the free counts are for, and narrows the list to silent rooms or seats with a socket."
+  },
+  "next_booking": {
+    "label": "Next booking",
+    "kind": "navigation",
+    "purpose": "Puts the booking a reader is most likely here for on top; it opens that booking under the Bookings tab."
+  },
+  "room_row": {
+    "label": "Room row",
+    "kind": "navigation",
+    "purpose": "One room per row, led by its free seats for the chosen time, so rooms are compared down the left edge; the row opens the plan of the room.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Each room has a stated noise rule and closing time.",
+        "limit": "Lists the rules; says nothing about how readers choose between rooms."
+      }
+    ],
+    "own": [
+      "Grouped by floor",
+      "Free seats counted for the chosen start time, not for now",
+      "A full room stays in the list, last on its floor"
+    ]
+  },
+  "back_rooms": {
+    "label": "Rooms",
+    "kind": "navigation",
+    "purpose": "Returns to the room list as it was left.",
+    "convention": "back-link"
+  },
+  "slot_strip": {
+    "label": "Start times",
+    "kind": "control",
+    "purpose": "Makes the reader choose a start before a seat, since which seats are free depends on it; the strip scrolls sideways to later blocks.",
+    "sources": [
+      {
+        "id": "branch-visit",
+        "supports": "Seats are booked in 30-minute blocks.",
+        "limit": "One branch on one day; says nothing about how blocks are shown on a phone."
+      }
+    ],
+    "own": [
+      "Blocks that have begun are left out",
+      "Fixed above the plan while the plan scrolls"
+    ]
+  },
+  "room_facts": {
+    "label": "Room facts",
+    "kind": "data",
+    "purpose": "Answers what a reader asks before settling in: which floor, how quiet, open until when.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Each room has a stated noise rule and closing time.",
+        "limit": "Says nothing about sockets; their seats are invented for the example."
+      }
+    ],
+    "own": [
+      "Above the plan, in one row: read once, then scrolled away"
+    ]
+  },
+  "seat_map": {
+    "label": "Seat plan",
+    "kind": "control",
+    "purpose": "Lets the reader pick a seat by where it is in the room: by the window, near the entrance, at a table with a friend, at a socket.",
+    "sources": [
+      {
+        "id": "branch-visit",
+        "supports": "Seats carry printed numbers and readers ask for them by position.",
+        "limit": "Observed at one branch; the tables and the numbering of other rooms were not seen."
+      }
+    ],
+    "own": [
+      "Tables, window and entrance drawn, so a number has a place",
+      "Taken seats stay on the plan, greyed",
+      "A mark for a seat with a socket"
+    ]
+  },
+  "other_time": {
+    "label": "Another start",
+    "kind": "navigation",
+    "purpose": "Offers the nearest block that still has seats, with their number, so a full block is not a dead end."
+  },
+  "other_rooms": {
+    "label": "Other rooms",
+    "kind": "navigation",
+    "purpose": "Leads back to the list, where every room shows its free seats for the same time."
+  },
+  "seat_pick": {
+    "label": "Your pick",
+    "kind": "data",
+    "purpose": "Confirms which seat is held and until when, at the place where the reader commits."
+  },
+  "book_seat": {
+    "label": "Book seat",
+    "kind": "action",
+    "purpose": "Opens the booking sheet for the held seat; nothing is booked until that sheet is confirmed.",
+    "sources": [
+      {
+        "id": "service-brief",
+        "supports": "A booking needs an explicit confirmation step.",
+        "limit": "Requires the step; leaves its form open."
+      }
+    ],
+    "own": [
+      "Fixed at the bottom edge, in view however far the plan is scrolled"
+    ]
+  },
+  "sheet_close": {
+    "label": "Close",
+    "kind": "action",
+    "purpose": "Leaves the sheet without booking; the hold on the seat runs on until its time.",
+    "convention": "close"
+  },
+  "booking_summary": {
+    "label": "Booking summary",
+    "kind": "data",
+    "purpose": "Repeats what is about to be booked, so a wrong seat or time is caught before it is confirmed; the card shown is the signed-in reader's.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "A valid library card is required to book.",
+        "limit": "States the requirement; not how the card is shown or changed."
+      }
+    ],
+    "own": [
+      "The card is read from the account and cannot be typed here"
+    ]
+  },
+  "length": {
+    "label": "Length",
+    "kind": "control",
+    "purpose": "Sets how long the seat is booked for, in the three blocks the library allows."
+  },
+  "reminder": {
+    "label": "Reminder",
+    "kind": "control",
+    "purpose": "Offers a nudge before the check-in window, the usual cause of a missed booking."
+  },
+  "confirm_booking": {
+    "label": "Confirm booking",
+    "kind": "action",
+    "purpose": "Commits the held seat for the chosen time; the hold timer stops and the seat leaves other readers' plans.",
+    "sources": [
+      {
+        "id": "service-brief",
+        "supports": "A booking needs an explicit confirmation step.",
+        "limit": "Requires the step; leaves its form open."
+      }
+    ]
+  },
+  "check_in": {
+    "label": "Check-in",
+    "kind": "data",
+    "purpose": "States when the reader must turn up to keep the seat: a booking with no check-in by the end of its window is released and counted as missed."
+  },
+  "see_plan": {
+    "label": "See the plan",
+    "kind": "action",
+    "purpose": "Closes the message and leaves the reader on the room as it is now, with the lost seat greyed."
+  },
+  "hold_other": {
+    "label": "Hold the next seat",
+    "kind": "action",
+    "purpose": "Holds the free seat beside the lost one in one step, for a reader who chose that table and not that chair."
+  },
+  "reminder_allow": {
+    "label": "Allow",
+    "kind": "action",
+    "purpose": "Leads on to the system's own permission question, which is asked once and cannot be drawn here."
+  },
+  "reminder_later": {
+    "label": "Not now",
+    "kind": "action",
+    "purpose": "Keeps the booking without a reminder; the system question is saved for a later booking."
+  },
+  "open_bookings": {
+    "label": "Open in Bookings",
+    "kind": "navigation",
+    "purpose": "Switches to the list of bookings, where the new one stands first."
+  },
+  "booked_done": {
+    "label": "Done",
+    "kind": "action",
+    "purpose": "Closes the confirmation and returns to the rooms, where the search began."
+  },
+  "when_switch": {
+    "label": "Upcoming or past",
+    "kind": "control",
+    "purpose": "Switches the list between bookings still to come and the ones that are over."
+  },
+  "booking_row": {
+    "label": "Booking row",
+    "kind": "navigation",
+    "purpose": "One booking per row, soonest first and led by its day, so the next thing to turn up for is on top; the row opens the booking."
+  },
+  "row_cancel": {
+    "label": "Cancel",
+    "kind": "action",
+    "purpose": "Asks before giving the seat up, for a reader who cancels straight from the list."
+  },
+  "cancel_booking": {
+    "label": "Cancel booking",
+    "kind": "action",
+    "purpose": "Frees the seat for others; a booking cancelled before its check-in window is not counted as missed.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Cancelling before the check-in window carries no penalty.",
+        "limit": "Says nothing about cancelling during the window."
+      }
+    ]
+  },
+  "undo_cancel": {
+    "label": "Undo",
+    "kind": "action",
+    "purpose": "Takes the cancellation back while the seat has not gone to someone else."
+  },
+  "find_seat": {
+    "label": "Find a seat",
+    "kind": "navigation",
+    "purpose": "Gives an empty list its one useful next step."
+  },
+  "back_bookings": {
+    "label": "Bookings",
+    "kind": "navigation",
+    "purpose": "Returns to the list of bookings.",
+    "convention": "back-link"
+  },
+  "add_calendar": {
+    "label": "Add to calendar",
+    "kind": "action",
+    "purpose": "Hands the booking to the phone's calendar, with the check-in window as its start."
+  }
+}

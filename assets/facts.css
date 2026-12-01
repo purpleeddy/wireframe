@@ -1,0 +1,14 @@
+/* Pages of a tree or a table: the controls above it, and the detail of an item. */
+.facts .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:18px 0 12px}
+.facts .controls input[type=search]{min-width:220px}
+.facts .controls label{margin:0}
+.facts .controls button{font-size:var(--s13)}
+.facts .controls button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.facts .controls output{margin-left:auto;font-size:var(--s13);color:var(--mute);font-variant-numeric:tabular-nums}
+.facts .legend{border:0;padding:8px 0 0}
+.facts .legend+.legend{padding-top:2px}
+.fields{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:10px 0 0;font-size:var(--s14)}
+.fields dt{color:var(--mute)}
+.fields dd{margin:0}
+.elsewhere{font-size:var(--s13)}
+@media print{.facts .controls{display:none}}

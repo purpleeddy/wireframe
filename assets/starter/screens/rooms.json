@@ -1,0 +1,99 @@
+{
+  "id": "rooms",
+  "title": "Rooms",
+  "mode": "page",
+  "purpose": "Choose a room that has free seats at the time the reader wants to come.",
+  "zones": [
+    {"key": "header", "rect": [0, 0, 100, 7], "title": "Header", "why": "The same on every page: where the reader is, and the way to their own bookings.", "edge": "bottom", "align": "center"},
+    {"key": "places", "rect": [0, 7, 19, 93], "title": "Places", "why": "Branch and floor are chosen once and rarely changed, so they sit at the side, out of the reading path.", "edge": "right"},
+    {"key": "summary", "rect": [19, 7, 81, 18], "title": "Summary", "why": "Three answers a reader wants before reading any row: is there room, do I already have a seat, when does the branch close."},
+    {"key": "filters", "rect": [19, 25, 81, 8], "title": "Filters", "why": "Directly above the list they change, in the order a reader decides: which room, which day, from when.", "align": "center"},
+    {"key": "list", "rect": [19, 33, 81, 67], "title": "Room list", "why": "The largest zone, because comparing rooms is the task of this page. Its counts are as of the time shown: a seat counted as free can be taken before the reader confirms."}
+  ],
+  "links": [
+    {"label": "My bookings", "target": "bookings", "zone": "header"},
+    {"label": "Open booking", "target": "booking", "zone": "summary"},
+    {"label": "Open room", "target": "seats", "zone": "list"}
+  ],
+  "content": {
+    "header": {"row": [
+      {"title": "{{library.name}}"},
+      {"text": "{{library.branch}}", "tone": "mute"},
+      {"spacer": "fill"},
+      {"link": "My bookings ({{count(bookings, when=upcoming)}})", "ref": "nav_bookings", "links": ["My bookings"]},
+      {"rule": "hair"},
+      {"use": "account"}
+    ]},
+    "places": [
+      {"label": "Places"},
+      {"tree": [
+        [0, "open", "Central branch"],
+        [1, "leaf", "All floors"],
+        [1, "leaf", "Floor 1"],
+        [1, "leaf", "Floor 2"],
+        [1, "leaf", "Floor 3"],
+        [0, "closed", "Riverside branch"]
+      ], "selected": "All floors", "ref": "place_tree"}
+    ],
+    "summary": {"row": [
+      {"panel": [
+        {"row": [
+          {"text": "{{count(seats, slot=$view.slot, taken=false)}}", "size": 16, "bold": true},
+          {"text": "of {{count(seats, slot=$view.slot)}} seats"}
+        ], "gap": 6},
+        {"text": "As of {{view.as_of}}", "size": 11, "tone": "mute"}
+      ], "title": "Free at {{view.slot}}", "ref": "free_total"},
+      {"panel": [
+        {"text": "{{bookings.1.room}} · seat {{bookings.1.seat}}", "size": 13, "bold": true},
+        {"row": [
+          {"text": "{{bookings.1.date}} · {{bookings.1.time}}"},
+          {"spacer": "fill"},
+          {"link": "Open booking", "ref": "next_booking", "links": ["Open booking"]}
+        ]}
+      ], "title": "Your next booking"},
+      {"panel": [
+        {"kv": [
+          ["Open", "{{library.opens}}–{{library.closes}}"],
+          ["Help desk", "{{library.desk}}"]
+        ]}
+      ], "title": "Today"}
+    ]},
+    "filters": {"row": [
+      {"field": "", "placeholder": "Search rooms", "icon": "search", "w": 260, "ref": "room_search"},
+      {"field": "{{view.date}}", "icon": "date", "w": 150},
+      {"field": "From {{view.slot}}", "icon": "select", "w": 140},
+      {"checkbox": "Free seats only", "on": false},
+      {"spacer": "fill"},
+      {"text": "{{count(rooms)}} rooms", "tone": "mute"}
+    ]},
+    "list": [
+      {"table": [
+        {"head": "Room", "w": "fill"},
+        {"head": "Floor", "w": 90},
+        {"head": "Noise", "w": 130},
+        {"head": "Closes", "w": 100},
+        {"head": "Seats", "w": 90, "align": "end"},
+        {"head": "Free at {{view.slot}}", "w": 130, "align": "end"},
+        {"head": "", "w": 90, "align": "end"}
+      ],
+      "rows": [
+        {"each": "rooms", "as": "r", "do": [
+          {"t": "{{r.name}}", "bold": true},
+          "{{r.floor}}",
+          {"level": "{{r.noise}}", "step": "{{r.noise_step}}"},
+          "{{r.closes}}",
+          "{{count(seats, room=$r.id, slot=$view.slot)}}",
+          {"t": "{{count(seats, room=$r.id, slot=$view.slot, taken=false)}}", "bold": true},
+          {"link": "Open", "arrow": true}
+        ]}
+      ],
+      "elements": [
+        {"ref": "room_row", "row": 1, "links": ["Open room"]},
+        {"ref": "free_count", "col": 5}
+      ],
+      "name": "room_table",
+      "foot": "{{count(rooms)}} rooms · by floor"},
+      {"limit": "Free seats: as of {{view.as_of}} · a seat can be gone at confirm", "for": "room_table"}
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "seat-gone",
+  "title": "Seat taken",
+  "mode": "dialog",
+  "base": "seats",
+  "purpose": "Say that the held seat was lost at the last step, and offer the seat next to it.",
+  "world": {"seats.25.taken": true, "seats.25.picked": false,
+            "view.pick": "No seat picked", "view.hold": "Seat 14 was taken", "view.hold_glyph": "none", "view.no_pick": true},
+  "zones": [
+    {"key": "message", "title": "Message", "why": "What happened, in the reader's terms, before any choice."},
+    {"key": "choices", "title": "Choices", "why": "The nearest free seat as the default, since the reader chose this spot; the plan for anyone who wants another."}
+  ],
+  "links": [
+    {"label": "See the plan", "target": "seats", "zone": "choices"},
+    {"label": "Hold seat 15", "target": "seats", "zone": "choices", "condition": "Seat 15 is held in place of seat 14"}
+  ],
+  "content": {
+    "message": [
+      {"text": "Seat 14 was just taken", "bold": true},
+      {"para": "Another reader confirmed it first. Nothing was booked.", "size": "sub", "tone": "mid"}
+    ],
+    "choices": {"choices": [
+      {"button": "See the plan", "ref": "see_plan", "links": ["See the plan"]},
+      {"button": "Hold seat 15", "primary": true, "ref": "hold_other", "links": ["Hold seat 15"]}
+    ]}
+  }
+}

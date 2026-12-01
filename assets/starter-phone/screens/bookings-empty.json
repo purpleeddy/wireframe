@@ -1,0 +1,24 @@
+{
+  "id": "bookings-empty",
+  "title": "Bookings · none",
+  "mode": "state",
+  "state_of": "bookings",
+  "purpose": "Say that nothing is booked, what will show here, and offer the one useful next step.",
+  "world": {"bookings.1.when": "cancelled", "bookings.2.when": "cancelled", "bookings.3.when": "cancelled"},
+  "hide": {
+    "Open booking": "There is no booking to open.",
+    "Show Cancel": "There is no row to swipe."
+  },
+  "patch": [
+    {"zone": "list", "content": [
+      {"spacer": "fill"},
+      {"col": [
+        {"media": "", "w": 96, "h": 96},
+        {"text": "No upcoming bookings", "bold": true},
+        {"text": "Booked seats show here with the time to check in.", "size": "small", "tone": "mute"},
+        {"button": "Find a seat", "primary": true, "ref": "find_seat", "links": ["Rooms"]}
+      ], "align": "center", "gap": 12},
+      {"spacer": "fill"}
+    ]}
+  ]
+}

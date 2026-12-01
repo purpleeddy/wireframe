@@ -1,0 +1,40 @@
+{
+  "id": "book",
+  "title": "Book seat",
+  "mode": "sheet",
+  "base": "seats",
+  "purpose": "Confirm the held seat: what is booked, then the two things the reader can still change.",
+  "zones": [
+    {"key": "head", "title": "Sheet header", "why": "Names the task and offers the way out."},
+    {"key": "form", "title": "Booking details", "why": "The seat, the time and the place first, as a check; then the length and the reminder, the only things still open. The card is the signed-in reader's and is shown, not asked for."},
+    {"key": "actions", "title": "Action", "why": "Last in the sheet and full width, where the reading of the form ends and the thumb rests. What it commits the reader to stands under it."}
+  ],
+  "links": [
+    {"label": "Close", "target": "seats", "zone": "head"},
+    {"label": "Confirm booking", "target": "reminder-ask", "zone": "actions", "condition": "Reminder on, never asked", "transition": "replace"},
+    {"label": "Confirm too late", "target": "seat-gone", "zone": "actions", "condition": "Another reader confirmed first"}
+  ],
+  "content": {
+    "head": {"row": [
+      {"title": "Book seat"},
+      {"spacer": "fill"},
+      {"icon": "close", "ref": "sheet_close", "links": ["Close"]}
+    ], "align": "center"},
+    "form": [
+      {"kv": [
+        ["Seat", "{{rooms.1.name}} · seat {{seats.25.seat}}"],
+        ["When", "{{view.date}} · {{view.slot}}–{{view.until}}"],
+        ["Place", "{{seats.25.place}} · {{seats.25.power}}"],
+        ["Card", {"t": "{{reader.card}}", "mono": true, "tone": "mute"}]
+      ], "ref": "booking_summary"},
+      {"rule": "hair"},
+      {"segmented": ["30 min", "1 hour", "2 hours"], "selected": "{{view.length}}", "label": "Length", "ref": "length"},
+      {"toggle": "Remind me {{policy.hold_minutes}} minutes before", "on": true, "w": "fill", "ref": "reminder"}
+    ],
+    "actions": {"col": [
+      {"button": "Confirm booking", "primary": true, "w": "fill", "name": "confirm", "ref": "confirm_booking",
+       "links": ["Confirm booking", "Confirm too late"]},
+      {"limit": "Check-in: by {{view.check_in_by}} or the seat is released", "for": "confirm", "ref": "check_in"}
+    ], "gap": 8}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Library seat booking · rules",
+  "locale": "en",
+  "date": "2026-05-12",
+  "data": "fictional",
+  "formats": ["treemap", "catalog"],
+  "outline": {
+    "treemap": {
+      "intro": "Every rule a reader meets, from booking a seat to losing the right to book. An item opens to what it says and what it rests on.",
+      "levels": ["Service", "Area", "Topic", "Rule"]
+    },
+    "catalog": {
+      "intro": "The same rules as rows, one tab per area. A row unfolds to its sources and to what in it is the author's own.",
+      "tabs": ["booking", "using", "account"],
+      "columns": ["Applies to", "Status"],
+      "filters": [{"field": "Status", "values": ["In force", "Under review", "Planned"]}, "Applies to"]
+    }
+  }
+}

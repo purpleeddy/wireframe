@@ -1,0 +1,8 @@
+{
+  "id": "booking-cancel-ask",
+  "title": "Cancel booking? · from Booking",
+  "mode": "dialog",
+  "state_of": "cancel-ask",
+  "base": "booking",
+  "purpose": "Ask over the booking itself before the seat is given up, so the reader still sees which booking is meant."
+}

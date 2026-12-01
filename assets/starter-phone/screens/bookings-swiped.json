@@ -1,0 +1,12 @@
+{
+  "id": "bookings-swiped",
+  "title": "Bookings · row swiped",
+  "mode": "state",
+  "state_of": "bookings",
+  "on": "phone-ios",
+  "purpose": "Show the action that lies behind a booking row.",
+  "hide": {"Cancel": null},
+  "patch": [
+    {"set": "booking_list", "props": {"swiped": {"row": 0, "actions": [{"t": "Cancel", "ref": "row_cancel", "links": ["Cancel"]}]}}}
+  ]
+}

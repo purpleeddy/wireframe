@@ -1,0 +1,180 @@
+{
+  "title": "Library seat booking · phone",
+  "locale": "en",
+  "date": "2026-05-12",
+  "data": "fictional",
+  "canvas": "phone-ios",
+  "orientation": {"value": "portrait", "why": "A reader books with one hand on the way in; a tablet layout would be another navigation model."},
+  "formats": ["screens"],
+  "app": {
+    "tabs": [
+      {"key": "rooms", "label": "Rooms", "icon": "search", "root": "rooms", "ref": "tab_rooms"},
+      {"key": "bookings", "label": "Bookings", "icon": "calendar", "root": "bookings", "ref": "tab_bookings"}
+    ],
+    "entries": [
+      {"key": "launch", "kind": "launch", "target": "rooms"},
+      {"key": "reminder", "kind": "notification", "target": "booking", "back": "bookings",
+       "text": "Check-in opens in {{policy.hold_minutes}} minutes · {{bookings.1.room}}, seat {{bookings.1.seat}}"}
+    ]
+  },
+  "outline": {
+    "screens": {
+      "intro": "A reader finds a room, picks a seat for a time block, books it and gives it up again, on a phone.",
+      "groups": [
+        {
+          "id": "find",
+          "title": "Find a seat",
+          "note": "Rooms first, then the plan of one room for one time block.",
+          "boards": [
+            {
+              "screen": "rooms",
+              "caption": "Tue 12 May, 13:58 · every room of the Central branch with its free seats at 14:00",
+              "label": "Loaded",
+              "note": "Six rooms on three floors",
+              "row": [
+                {"screen": "rooms-loading", "label": "Loading", "note": "Before the list arrives"},
+                {"screen": "rooms-offline", "label": "Offline", "note": "The last list, marked as old"},
+                {"screen": "rooms-search", "label": "Searching", "note": "Two rooms match"}
+              ]
+            },
+            {
+              "screen": "seats",
+              "caption": "Reading room B at 14:00 · seat 14 picked and held",
+              "label": "Seat picked",
+              "note": "12 of 24 seats free",
+              "row": [
+                {"screen": "seats-full", "label": "Block full", "note": "16:00, with two ways on"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "book",
+          "title": "Book it",
+          "note": "The sheet rises over the plan; the confirmation replaces both.",
+          "boards": [
+            {
+              "screen": "book",
+              "caption": "Seat 14 held until 14:13 · nothing is booked until it is confirmed",
+              "label": "Sheet open",
+              "row": [
+                {"screen": "seat-gone", "label": "Seat lost", "note": "Another reader confirmed first"}
+              ]
+            },
+            {
+              "screen": "booked",
+              "caption": "Booking BK-2041 · check-in open until 14:15",
+              "label": "Confirmed",
+              "row": [
+                {"screen": "reminder-ask", "label": "Reminder", "note": "Before the system asks"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "manage",
+          "title": "Manage bookings",
+          "note": "The list by day, one booking in full, and how a seat is given up.",
+          "boards": [
+            {
+              "screen": "bookings",
+              "caption": "Three upcoming bookings · the next one first",
+              "label": "Upcoming",
+              "note": "Three bookings",
+              "row": [
+                {"screen": "bookings-past", "label": "Past", "note": "Checked in, and missed"},
+                {"screen": "bookings-swiped", "label": "Row swiped", "note": "Its action shows"},
+                {"screen": "cancel-ask", "label": "Cancel?", "note": "Keeping is the default"},
+                {"screen": "bookings-cancelled", "label": "Cancelled", "note": "With the way to undo"},
+                {"screen": "bookings-empty", "label": "Empty", "note": "Nothing booked"}
+              ]
+            },
+            {
+              "screen": "booking",
+              "caption": "Booking BK-2038 · Wed 13 May",
+              "row": [
+                {"screen": "booking-cancel-ask", "label": "Cancel?", "note": "Asked over the booking it is about"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "board": {
+      "screens": ["seats"]
+    },
+    "walkthrough": {
+      "intro": "Each task from start to finish. A step shows the screen and the action that leads to the next one.",
+      "scenarios": ["book-a-seat", "cancel-a-booking", "cancel-from-the-list"]
+    },
+    "sitemap": {
+      "intro": "Where each page, sheet, dialog and state of the app stands, under its two tabs. A name unfolds what it is for.",
+      "nodes": [
+        {"tab": "rooms", "nodes": [
+          {"screen": "seats", "nodes": [
+            {"screen": "book"},
+            {"screen": "seat-gone"},
+            {"screen": "seats-full", "label": "Block full"}
+          ]},
+          {"screen": "booked", "nodes": ["reminder-ask"]},
+          {"screen": "rooms-search", "label": "Searching"},
+          {"screen": "rooms-loading", "label": "Loading"},
+          {"screen": "rooms-offline", "label": "Offline"}
+        ]},
+        {"tab": "bookings", "nodes": [
+          {"screen": "booking", "nodes": [
+            {"screen": "booking-cancel-ask", "label": "Cancel booking?"}
+          ]},
+          {"screen": "cancel-ask"},
+          {"screen": "bookings-past", "label": "Past"},
+          {"screen": "bookings-swiped", "label": "Row swiped"},
+          {"screen": "bookings-cancelled", "label": "Booking cancelled"},
+          {"screen": "bookings-empty", "label": "None booked"}
+        ]}
+      ]
+    },
+    "wireflow": {
+      "intro": "Each task as a map. An arrow starts at the control that is pressed and ends on the screen that follows.",
+      "maps": [
+        {
+          "id": "book-a-seat",
+          "title": "Book a seat",
+          "intro": "From opening the app to a booked seat. What can go another way sits in the lane below, one step to the right of where it leaves.",
+          "lanes": [
+            {"title": "Book a seat", "cells": [{"entry": "launch"}, "rooms", "seats", "book", "reminder-ask", "booked"]},
+            {"title": "Other ways", "cells": [null, ["rooms-loading", "rooms-offline"], "rooms-search", "seats-full", "seat-gone"]}
+          ],
+          "edges": [
+            ["rooms", "Open room"],
+            ["rooms", "Search rooms"],
+            ["seats", "Book seat"],
+            ["seats", "16:00"],
+            ["book", "Confirm booking"],
+            ["book", "Confirm too late"],
+            ["seat-gone", "See the plan"],
+            ["reminder-ask", "Allow"]
+          ]
+        },
+        {
+          "id": "manage-a-booking",
+          "title": "Manage a booking",
+          "intro": "Giving a booking up, from the list or from the booking that a reminder opens.",
+          "lanes": [
+            {"title": "From the list", "cells": [null, ["bookings", "bookings-past"], "bookings-swiped", "cancel-ask", "bookings-cancelled"]},
+            {"title": "From the booking", "cells": [{"entry": "reminder"}, "booking", "booking-cancel-ask", null, "bookings-empty"]}
+          ],
+          "edges": [
+            ["bookings", "Show Cancel"],
+            ["bookings", "Open booking"],
+            ["bookings-swiped", "Cancel"],
+            ["cancel-ask", "Cancel booking"],
+            ["bookings-cancelled", "Undo"],
+            ["booking", "Cancel booking"],
+            ["booking-cancel-ask", "Cancel booking"],
+            ["bookings-empty", "Rooms", "find_seat"]
+          ]
+        }
+      ]
+    }
+  }
+}

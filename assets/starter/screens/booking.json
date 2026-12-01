@@ -1,0 +1,67 @@
+{
+  "id": "booking",
+  "title": "Booking · details",
+  "mode": "page",
+  "purpose": "Read one booking in full and learn how to check in for it.",
+  "zones": [
+    {"key": "header", "rect": [0, 0, 100, 7], "title": "Header", "why": "The way back to the list, and which booking this is.", "edge": "bottom", "align": "center"},
+    {"key": "identity", "rect": [0, 7, 100, 9], "title": "Identity and actions", "why": "What the booking is and what can be done to it stay put while the tabs below change.", "edge": "bottom", "align": "center"},
+    {"key": "tabs", "rect": [0, 16, 100, 7], "title": "Tabs", "why": "Two views of the same booking: what it is now, and how it got there.", "pad": [9, 24]},
+    {"key": "main", "rect": [0, 23, 64, 77], "title": "Details", "why": "The facts of the booking in the order a reader checks them: where, when, then how to check in.", "edge": "right"},
+    {"key": "side", "rect": [64, 23, 36, 77], "title": "Check-in pass", "why": "Apart from the facts, because it is the one thing the reader shows to someone else."}
+  ],
+  "links": [
+    {"label": "My bookings", "target": "bookings", "zone": "header"},
+    {"label": "Change seat", "target": "seats", "zone": "identity"},
+    {"label": "Cancel booking", "target": "bookings-cancelled", "zone": "identity"},
+    {"label": "Details", "target": "booking", "zone": "tabs"},
+    {"label": "History", "target": "booking-history", "zone": "tabs"}
+  ],
+  "content": {
+    "header": {"row": [
+      {"use": "back", "with": {"label": "My bookings", "ref": "back_bookings"}},
+      {"text": "Booking", "tone": "mute"},
+      {"text": "{{bookings.1.id}}", "mono": true},
+      {"spacer": "fill"},
+      {"use": "account"}
+    ]},
+    "identity": {"row": [
+      {"title": "{{bookings.1.room}} · seat {{bookings.1.seat}}"},
+      {"status": "{{bookings.1.state}}", "glyph": "{{bookings.1.glyph}}"},
+      {"spacer": "fill"},
+      {"button": "Change seat", "ref": "change_seat", "links": ["Change seat"]},
+      {"button": "Cancel booking", "ref": "cancel_booking", "links": ["Cancel booking"]}
+    ]},
+    "tabs": [
+      {"tabs": [
+        {"t": "Details", "ref": "tab_details", "links": ["Details"]},
+        {"t": "History ({{count(events, booking=$bookings.1.id)}})", "ref": "tab_history", "links": ["History"]}
+      ], "selected": 0, "name": "tabs"}
+    ],
+    "main": [
+      {"label": "Booking"},
+      {"kv": [
+        ["Room", "{{bookings.1.room}}"],
+        ["Floor", "{{bookings.1.floor}}"],
+        ["Seat", "{{bookings.1.seat}}"],
+        ["Date", "{{bookings.1.date}}"],
+        ["Time", "{{bookings.1.time}}"],
+        ["Length", "{{bookings.1.length}}"],
+        ["Booked", "{{bookings.1.booked}}"]
+      ], "key_w": 120},
+      {"rule": "hair"},
+      {"label": "Check-in"},
+      {"kv": [
+        ["Window", "{{bookings.1.check_in}}"],
+        ["Where", "Help desk, {{library.desk}}"],
+        ["Reminder", "15 minutes before"]
+      ], "key_w": 120, "name": "check_in", "ref": "check_in"},
+      {"limit": "Check-in: by {{bookings.1.check_in_by}} or the seat is released", "for": "check_in"}
+    ],
+    "side": {"col": [
+      {"label": "Check-in pass"},
+      {"device": "pass", "w": 170, "h": 290, "ref": "check_in_pass"},
+      {"text": "Shown at the help desk", "size": 11, "tone": "mute"}
+    ], "align": "center"}
+  }
+}

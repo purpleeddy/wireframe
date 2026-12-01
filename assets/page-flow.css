@@ -1,0 +1,12 @@
+/* A diagram: one picture in the box of a map, with a button over each of its boxes; under it
+   the steps in their order, and the arrows as a list. */
+.document.flow{max-width:none}
+.map .box{position:absolute;background:transparent;border:0;border-radius:0;padding:0}
+.map .box:hover,.map .box:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.diagram h3{margin-top:18px;font-size:var(--s14)}
+.steps{margin:6px 0 0;padding-left:28px;max-width:1000px;font-size:var(--s13);color:var(--mid)}
+.steps li{padding:5px 0;border-bottom:1px solid var(--hair)}
+.steps button{padding:0;border:0;border-radius:0;font-size:var(--s14);font-weight:700;text-align:left}
+.steps button:hover{text-decoration:underline}
+.arrows li ul{margin:2px 0 0;padding-left:18px;font-size:var(--s12);color:var(--mute)}
+.arrows li li{display:list-item;padding:1px 0;border:0;font-size:var(--s12);color:var(--mute)}

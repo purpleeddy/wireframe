@@ -1,0 +1,12 @@
+{
+  "id": "bookings-cancelled",
+  "title": "Bookings · booking cancelled",
+  "mode": "state",
+  "state_of": "bookings",
+  "purpose": "Show that the cancelled booking has left the list, and keep the way to take it back for a moment.",
+  "world": {"bookings.1.when": "cancelled", "bookings.1.state": "Cancelled", "bookings.1.glyph": "na"},
+  "hide": {"Undo": null},
+  "overlay": [
+    {"toast": "Booking cancelled", "action": {"t": "Undo", "ref": "undo_cancel", "links": ["Undo"]}}
+  ]
+}

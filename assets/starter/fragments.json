@@ -1,0 +1,10 @@
+{
+  "back": [
+    {"link": "{{label}}", "icon": "back", "ref": "{{ref}}", "links": ["{{label}}"]},
+    {"rule": "hair"}
+  ],
+  "account": [
+    {"icon": "user"},
+    {"text": "{{reader.name}}"}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "seats-full",
+  "title": "Seats of a room · block full",
+  "mode": "state",
+  "state_of": "seats",
+  "purpose": "Show that a time block has no free seat, and offer the nearest ways on: another start, another room.",
+  "world": {"view.slot": "16:00", "view.until": "18:00", "slots.0.picked": false, "slots.4.picked": true,
+            "view.pick": "No seat picked", "view.hold": "No free seat at 16:00", "view.hold_glyph": "none", "view.no_pick": true},
+  "hide": {
+    "Book seat": "No seat is free in this block, so there is nothing to book.",
+    "Try 15:30": null,
+    "Other rooms": null
+  },
+  "patch": [
+    {"before": "facts", "add": {"panel": [
+      {"status": "Full at {{view.slot}}", "glyph": "attention", "bold": true},
+      {"row": [
+        {"chip": "15:30 · {{count(seats, room=$rooms.1.id, slot=15:30, taken=false)}} free", "ref": "other_time", "links": ["Try 15:30"]},
+        {"link": "Other rooms", "ref": "other_rooms", "links": ["Other rooms"]}
+      ], "gap": 16, "align": "center"}
+    ], "fill": "soft", "edge": "none", "pad": 12, "gap": 8}},
+    {"set": "book_button", "props": {"links": []}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "wireframe-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser helpers of the wireframe skill: the browser pass over a published document (shot.mjs) and the capture of one public page (capture.mjs).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  },
+  "scripts": {
+    "test": "node --test scripts/capture.test.mjs"
+  }
+}

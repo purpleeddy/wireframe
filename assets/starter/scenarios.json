@@ -1,0 +1,24 @@
+{
+  "book-a-seat": {
+    "title": "Book a seat",
+    "goal": "A reader who wants to study this afternoon ends with a confirmed seat.",
+    "acceptance": "The new booking is first in My bookings, with the time to check in by.",
+    "steps": [
+      {"screen": "rooms", "link": "Open room", "note": "The reader compares rooms by free seats and opens one."},
+      {"screen": "seats", "link": "Book seat", "note": "A seat is picked on the map and held."},
+      {"screen": "book", "link": "Confirm booking", "note": "The sheet repeats the seat and asks only for what can still change."},
+      {"screen": "bookings-booked"}
+    ]
+  },
+  "cancel-a-booking": {
+    "title": "Cancel a booking",
+    "goal": "A reader gives up a seat they no longer need, after checking it is the right booking.",
+    "acceptance": "The booking has left the upcoming list and the count of active bookings is one lower.",
+    "steps": [
+      {"screen": "bookings", "link": "Open booking"},
+      {"screen": "booking", "link": "History", "note": "The details say what was booked."},
+      {"screen": "booking-history", "link": "Cancel booking", "note": "The history confirms it is the booking that was moved to another seat."},
+      {"screen": "bookings-cancelled"}
+    ]
+  }
+}

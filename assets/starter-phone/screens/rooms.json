@@ -1,0 +1,58 @@
+{
+  "id": "rooms",
+  "title": "Rooms",
+  "mode": "page",
+  "purpose": "Choose a room that has free seats at the time the reader wants to come.",
+  "nav": {"tab": "rooms"},
+  "scroll": true,
+  "zones": [
+    {"key": "bar", "title": "Top bar", "why": "A root screen of a tab: its name in large type, and search as the one action of the bar."},
+    {"key": "filters", "title": "Filters", "why": "Fixed under the bar: the day, the start and the length decide every count in the list, so they stay in view while it scrolls.", "pad": [16, 16], "edge": "bottom"},
+    {"key": "list", "h": "fill", "title": "Room list", "why": "The room left over, since comparing rooms is the task of this screen. The reader's next booking leads it, as the likeliest reason to open the app. Counts are as of the time shown: a seat counted as free can be taken before the reader confirms."},
+    {"key": "tabs", "title": "Tab bar", "why": "The two places a reader starts from, on every root screen.", "edge": "top"}
+  ],
+  "links": [
+    {"label": "Search rooms", "target": "rooms-search", "zone": "bar"},
+    {"label": "Cancel search", "target": "rooms", "zone": "bar"},
+    {"label": "Open next booking", "target": "booking", "zone": "list"},
+    {"label": "Open room", "target": "seats", "zone": "list"},
+    {"label": "Bookings", "target": "bookings", "zone": "tabs"}
+  ],
+  "hide": {
+    "Cancel search": "Shown beside the field while a search is open."
+  },
+  "content": {
+    "bar": {"navbar": "Rooms", "large": true, "actions": [{"icon": "search", "ref": "room_search", "links": ["Search rooms"]}]},
+    "filters": {"use": "filters", "with": {"off": false}},
+    "list": [
+      {"panel": [
+        {"row": [
+          {"col": [
+            {"label": "Your next booking"},
+            {"text": "{{bookings.1.date}} · {{bookings.1.time}}", "bold": true},
+            {"text": "{{bookings.1.room}} · seat {{bookings.1.seat}}", "size": "sub", "tone": "mid"}
+          ], "gap": 4, "w": "hug"},
+          {"spacer": "fill"},
+          {"icon": "chevron-right", "tone": "mute"}
+        ], "align": "center"}
+      ], "pad": 12, "name": "next", "ref": "next_booking", "links": ["Open next booking"]},
+      {"label": "Floor 1"},
+      {"list": [
+        {"each": "rooms", "where": {"floor": "1", "full": false}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "free"}}},
+        {"each": "rooms", "where": {"floor": "1", "full": true}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "full"}}}
+      ], "name": "floor_1"},
+      {"label": "Floor 2"},
+      {"list": [
+        {"each": "rooms", "where": {"floor": "2", "full": false}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "free"}}},
+        {"each": "rooms", "where": {"floor": "2", "full": true}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "full"}}}
+      ]},
+      {"label": "Floor 3"},
+      {"list": [
+        {"each": "rooms", "where": {"floor": "3", "full": false}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "free"}}},
+        {"each": "rooms", "where": {"floor": "3", "full": true}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "full"}}}
+      ]},
+      {"limit": "Free seats: as of {{view.as_of}} · a seat can be gone at confirm", "for": "floor_1"}
+    ],
+    "tabs": {"tabbar": {}}
+  }
+}

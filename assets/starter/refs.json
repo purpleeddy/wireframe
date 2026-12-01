@@ -1,0 +1,255 @@
+{
+  "nav_bookings": {
+    "label": "My bookings",
+    "kind": "navigation",
+    "purpose": "Keeps the reader's own bookings one step away from every page, with the number still to come."
+  },
+  "place_tree": {
+    "label": "Places",
+    "kind": "control",
+    "purpose": "Narrows the room list to one branch or floor before the reader compares rooms.",
+    "own": ["Floors nested under their branch instead of two separate filters"]
+  },
+  "free_total": {
+    "label": "Free seats in the branch",
+    "kind": "data",
+    "purpose": "Tells the reader at a glance whether coming in for this time block is worth it at all."
+  },
+  "next_booking": {
+    "label": "Open booking",
+    "kind": "navigation",
+    "purpose": "Takes a reader who already has a seat straight to it, without going through the list."
+  },
+  "room_search": {
+    "label": "Search rooms",
+    "kind": "control",
+    "purpose": "Finds a room by name when the reader already knows where they want to sit.",
+    "convention": "search-field"
+  },
+  "room_row": {
+    "label": "Room row",
+    "kind": "navigation",
+    "purpose": "One room per line so floors, noise rules and free seats can be compared down a column; the row opens the room's seats.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Each room has a stated noise rule and closing time.",
+        "limit": "Lists the rules; says nothing about how readers choose between rooms."
+      }
+    ],
+    "own": ["Noise shown as a three-step level", "Sorted by floor"]
+  },
+  "free_count": {
+    "label": "Free seats per room",
+    "kind": "data",
+    "purpose": "Decides whether the reader opens a room: a room with none free is skipped.",
+    "own": ["Counted for the chosen start time, not for now"]
+  },
+  "back_rooms": {
+    "label": "Rooms",
+    "kind": "navigation",
+    "purpose": "Returns to the room list with its filters as they were left.",
+    "convention": "back-link"
+  },
+  "date_field": {
+    "label": "Date",
+    "kind": "control",
+    "purpose": "Sets the day whose blocks and seats are shown; booking opens seven days ahead.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Seats can be booked up to seven days ahead.",
+        "limit": "A published rule; it may lag what the desk allows in practice."
+      }
+    ]
+  },
+  "slot_strip": {
+    "label": "Time-slot strip",
+    "kind": "control",
+    "purpose": "Makes the reader choose a slot before a seat, since which seats are free depends on it.",
+    "sources": [
+      {
+        "id": "branch-visit",
+        "supports": "Seats are booked in 30-minute blocks.",
+        "limit": "One branch on one day; says nothing about how blocks are shown online."
+      }
+    ],
+    "own": ["A strip instead of a dropdown", "Taken blocks stay visible"]
+  },
+  "block_length": {
+    "label": "Length",
+    "kind": "control",
+    "purpose": "Sets how many blocks in a row the seat is needed for, which removes seats that are taken part of that time.",
+    "own": ["Three fixed lengths instead of an end time"]
+  },
+  "seat_map": {
+    "label": "Seat map",
+    "kind": "control",
+    "purpose": "Lets the reader pick a seat by where it is in the room: by the window, near the entrance, beside a friend.",
+    "sources": [
+      {
+        "id": "branch-visit",
+        "supports": "Seats carry printed numbers and readers ask for them by position.",
+        "limit": "Observed at one branch; the numbering of other rooms was not seen."
+      }
+    ],
+    "own": ["A plan of the room instead of a list", "Taken seats stay on the plan, greyed"]
+  },
+  "seat_pick": {
+    "label": "Your pick",
+    "kind": "data",
+    "purpose": "Confirms which seat is held and what comes with it before the reader commits."
+  },
+  "book_seat": {
+    "label": "Book seat",
+    "kind": "action",
+    "purpose": "Opens the booking sheet for the held seat; nothing is booked until that sheet is confirmed.",
+    "sources": [
+      {
+        "id": "service-brief",
+        "supports": "A booking needs an explicit confirmation step.",
+        "limit": "Requires the step; leaves its form open."
+      }
+    ]
+  },
+  "sheet_header": {
+    "label": "Sheet header",
+    "kind": "structure",
+    "purpose": "Names the task the sheet is for with the same words as the button that opened it.",
+    "convention": "sheet-header"
+  },
+  "sheet_close": {
+    "label": "Close",
+    "kind": "action",
+    "purpose": "Leaves the sheet without booking; the hold on the seat runs on until its time.",
+    "convention": "close"
+  },
+  "sheet_cancel": {
+    "label": "Cancel",
+    "kind": "action",
+    "purpose": "Leaves the sheet without booking, for readers who look for the way out beside the main action.",
+    "convention": "cancel"
+  },
+  "booked_seat": {
+    "label": "Seat being booked",
+    "kind": "data",
+    "purpose": "Repeats the room, seat and time on the sheet so the reader confirms the right one."
+  },
+  "length_choice": {
+    "label": "Length",
+    "kind": "control",
+    "purpose": "Lets the reader shorten or keep the length chosen on the map without going back."
+  },
+  "card_field": {
+    "label": "Library card",
+    "kind": "control",
+    "purpose": "Ties the booking to a card, which the desk reads at check-in.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "A valid library card is required to book.",
+        "limit": "States the requirement; not how the number is entered."
+      }
+    ],
+    "own": ["Filled in from the signed-in reader"]
+  },
+  "reminder": {
+    "label": "Reminder",
+    "kind": "control",
+    "purpose": "Offers a nudge before the check-in window, the usual cause of a missed booking."
+  },
+  "staff_note": {
+    "label": "Note for staff",
+    "kind": "control",
+    "purpose": "Carries a request the form has no field for, such as a wheelchair space."
+  },
+  "confirm_booking": {
+    "label": "Confirm booking",
+    "kind": "action",
+    "purpose": "Commits the held seat for the chosen time; the hold timer stops and the seat leaves other readers' maps.",
+    "sources": [
+      {
+        "id": "service-brief",
+        "supports": "A booking needs an explicit confirmation step.",
+        "limit": "Requires the step; leaves its form open."
+      }
+    ]
+  },
+  "booking_band": {
+    "label": "Booking status",
+    "kind": "data",
+    "purpose": "Says whether the reader may book right now and shows the two counts that can block it.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "A reader may hold five bookings; a third missed check-in pauses booking.",
+        "limit": "The numbers are the published ones and may change."
+      }
+    ]
+  },
+  "missed_rule": {
+    "label": "Missed check-in rule",
+    "kind": "data",
+    "purpose": "Answers what happens at the limit, at the place where the count is read."
+  },
+  "booking_row": {
+    "label": "Booking row",
+    "kind": "navigation",
+    "purpose": "One booking per line, soonest first, so the next thing to turn up for is on top; the row opens the booking."
+  },
+  "booking_state": {
+    "label": "State",
+    "kind": "data",
+    "purpose": "Separates bookings that still need a check-in from those already used or lost.",
+    "own": ["Four states: Booked, Checked in, Missed, Cancelled"]
+  },
+  "back_bookings": {
+    "label": "My bookings",
+    "kind": "navigation",
+    "purpose": "Returns to the list on the tab the reader came from.",
+    "convention": "back-link"
+  },
+  "change_seat": {
+    "label": "Change seat",
+    "kind": "action",
+    "purpose": "Reopens the seat map for the same room and time; the booking keeps its number."
+  },
+  "cancel_booking": {
+    "label": "Cancel booking",
+    "kind": "action",
+    "purpose": "Frees the seat for others; a booking cancelled before its check-in window is not counted as missed.",
+    "sources": [
+      {
+        "id": "booking-policy",
+        "supports": "Cancelling before the check-in window carries no penalty.",
+        "limit": "Says nothing about cancelling during the window."
+      }
+    ]
+  },
+  "tab_details": {
+    "label": "Details",
+    "kind": "navigation",
+    "purpose": "Shows what was booked and how to check in."
+  },
+  "tab_history": {
+    "label": "History",
+    "kind": "navigation",
+    "purpose": "Shows every change made to the booking, for a reader or a librarian settling a dispute."
+  },
+  "check_in": {
+    "label": "Check-in",
+    "kind": "data",
+    "purpose": "States when and where the reader must turn up to keep the seat: a booking with no check-in by the end of its window is released and counted as missed."
+  },
+  "check_in_pass": {
+    "label": "Check-in pass",
+    "kind": "data",
+    "purpose": "Stands for the code the reader shows at the desk; a mock, so no code is drawn.",
+    "own": ["A code on the phone instead of the plastic card"]
+  },
+  "history_table": {
+    "label": "History",
+    "kind": "data",
+    "purpose": "Lists changes oldest first with who made each, so the current state can be traced."
+  }
+}

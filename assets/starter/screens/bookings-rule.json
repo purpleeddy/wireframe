@@ -1,0 +1,13 @@
+{
+  "id": "bookings-rule",
+  "title": "My bookings · missed check-in rule",
+  "mode": "state",
+  "state_of": "bookings",
+  "purpose": "Show the rule behind the missed check-in count, opened from its info mark.",
+  "patch": [
+    {"after": "missed_info", "add": {"popover": [
+      {"text": "Missed check-ins", "bold": true},
+      {"para": "A third missed check-in pauses booking for 7 days.", "tone": "mid"}
+    ], "anchor": "missed_info", "w": 250}}
+  ]
+}

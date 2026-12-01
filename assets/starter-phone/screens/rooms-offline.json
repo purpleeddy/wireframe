@@ -1,0 +1,14 @@
+{
+  "id": "rooms-offline",
+  "title": "Rooms · offline",
+  "mode": "state",
+  "state_of": "rooms",
+  "purpose": "Show the last list the phone holds, say that its counts are old, and stop what would need fresh ones.",
+  "patch": [
+    {"zone": "filters", "content": {"use": "filters", "with": {"off": true}}},
+    {"before": "next", "add": {"panel": [
+      {"status": "Offline", "glyph": "attention", "bold": true},
+      {"text": "Free seats as of {{view.as_of}} · booking needs a connection", "size": "small", "tone": "mute"}
+    ], "fill": "soft", "edge": "none", "pad": 12, "gap": 2}}
+  ]
+}

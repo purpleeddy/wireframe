@@ -1,0 +1,66 @@
+{
+  "screens": {
+    "status": "experimental",
+    "origin": "proven",
+    "reads": "screens",
+    "kit": ["page-screens.js"],
+    "reference": "references/format-screens.md",
+    "use": "Review the screens of a product: an overview in use order, a gallery of every frame, a note for each element."
+  },
+  "board": {
+    "status": "experimental",
+    "origin": "proven",
+    "reads": "screens",
+    "kit": ["page-board.js"],
+    "reference": "references/format-board.md",
+    "use": "Review one screen at full size beside the reason for each of its zones."
+  },
+  "walkthrough": {
+    "status": "experimental",
+    "origin": "proven",
+    "reads": "screens",
+    "kit": ["page-walkthrough.js"],
+    "reference": "references/format-walkthrough.md",
+    "use": "Follow one task through its screens, step by step."
+  },
+  "wireflow": {
+    "status": "experimental",
+    "origin": "new",
+    "reads": "screens",
+    "kit": ["page-wireflow.js"],
+    "reference": "references/format-wireflow.md",
+    "use": "Show a task as a map: its screens as nodes, an arrow from each control to where it leads."
+  },
+  "sitemap": {
+    "status": "experimental",
+    "origin": "proven look, new generator",
+    "reads": "screens",
+    "kit": ["tree.js", "page-sitemap.js", "tree.css", "facts.css"],
+    "reference": "references/format-sitemap.md",
+    "use": "Show how pages, tabs, sheets and states hang together, as an outline that links to each frame."
+  },
+  "treemap": {
+    "status": "experimental",
+    "origin": "proven look, new generator",
+    "reads": "items",
+    "kit": ["tree.js", "facts.js", "page-treemap.js", "tree.css", "facts.css"],
+    "reference": "references/format-treemap.md",
+    "use": "Show a classification as a tree: every item with what it is and what it rests on."
+  },
+  "catalog": {
+    "status": "experimental",
+    "origin": "proven look, new generator",
+    "reads": "items",
+    "kit": ["facts.js", "page-catalog.js", "facts.css", "page-catalog.css"],
+    "reference": "references/format-catalog.md",
+    "use": "List the items of each group with their fields and their basis, as a table and as cards."
+  },
+  "flow": {
+    "status": "experimental",
+    "origin": "new",
+    "reads": "flows",
+    "kit": ["page-flow.js", "page-flow.css"],
+    "reference": "references/format-flow.md",
+    "use": "Show a process or a structure as boxes and arrows: who does what, in which order, and where it branches."
+  }
+}

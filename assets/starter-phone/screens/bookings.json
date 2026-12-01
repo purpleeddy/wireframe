@@ -1,0 +1,46 @@
+{
+  "id": "bookings",
+  "title": "Bookings",
+  "mode": "page",
+  "purpose": "See what is booked next, with the day first and the time to check in.",
+  "nav": {"tab": "bookings"},
+  "scroll": true,
+  "zones": [
+    {"key": "bar", "title": "Top bar", "why": "A root screen of a tab: its name in large type."},
+    {"key": "when", "title": "Upcoming or past", "why": "Two views of one list. What is still to come is the default; what happened to earlier bookings is one tap away."},
+    {"key": "status", "title": "Booking status", "why": "Above the list, because a reader who is blocked or close to a limit has to learn that before trying to book."},
+    {"key": "list", "h": "fill", "title": "Bookings", "why": "The next booking first. The day leads each row, since that is what the list is opened for; every upcoming booking is booked, so no row repeats that state."},
+    {"key": "tabs", "title": "Tab bar", "why": "The two places a reader starts from, on every root screen.", "edge": "top"}
+  ],
+  "links": [
+    {"label": "Past", "target": "bookings-past", "zone": "when"},
+    {"label": "Upcoming", "target": "bookings", "zone": "when"},
+    {"label": "Open booking", "target": "booking", "zone": "list"},
+    {"label": "Show Cancel", "target": "bookings-swiped", "zone": "list", "gesture": "swipe-left", "alt": "booking/Cancel booking", "on": "phone-ios"},
+    {"label": "Cancel", "target": "cancel-ask", "zone": "list", "on": "phone-ios"},
+    {"label": "Undo", "target": "bookings", "zone": "list"},
+    {"label": "Rooms", "target": "rooms", "zone": "tabs"}
+  ],
+  "hide": {
+    "Upcoming": "Upcoming is the view shown.",
+    "Cancel": "Lies behind a row until the row is swiped aside.",
+    "Undo": "Offered only right after a cancellation."
+  },
+  "content": {
+    "bar": {"navbar": "Bookings", "large": true},
+    "when": {"segmented": ["Upcoming", "Past"], "selected": "Upcoming", "name": "when", "ref": "when_switch", "links": ["Past"]},
+    "status": {"row": [
+      {"status": "Booking open", "glyph": "done", "size": "sub"},
+      {"spacer": "fill"},
+      {"text": "Active: {{count(bookings, when=upcoming)}} of {{policy.max_active}} · Missed: {{count(bookings, state=Missed)}} of {{policy.max_missed}}", "size": "small", "tone": "mute"}
+    ], "align": "center"},
+    "list": {"list": [
+      {"each": "bookings", "where": {"when": "upcoming"}, "as": "b", "do": {
+        "lead": {"tile": "{{b.day}}", "caps": "{{b.dow}}"},
+        "t": "{{b.room}}",
+        "b": "Seat {{b.seat}} · {{b.time}} · check in by {{b.check_in_by}}",
+        "chevron": true, "ref": "booking_row", "links": ["Open booking", "Show Cancel"]}}
+    ], "name": "booking_list"},
+    "tabs": {"tabbar": {}}
+  }
+}

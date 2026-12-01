@@ -1,0 +1,25 @@
+{
+  "id": "reminder-ask",
+  "title": "Reminder",
+  "mode": "dialog",
+  "base": "booked",
+  "purpose": "Say what the reminder needs before the system asks its own question, which it asks only once.",
+  "zones": [
+    {"key": "message", "title": "Message", "why": "The reader switched the reminder on in the sheet; this says what that takes, since the system's question carries no reason of the app's."},
+    {"key": "choices", "title": "Choices", "why": "Both lead on with the booking kept; only one leads to the system's question."}
+  ],
+  "links": [
+    {"label": "Not now", "target": "booked", "zone": "choices"},
+    {"label": "Allow", "target": "booked", "zone": "choices", "condition": "The system then asks, once"}
+  ],
+  "content": {
+    "message": [
+      {"text": "Reminders need notifications", "bold": true},
+      {"para": "One notification, {{policy.hold_minutes}} minutes before check-in opens. A missed check-in releases the seat.", "size": "sub", "tone": "mid", "lines": 4}
+    ],
+    "choices": {"choices": [
+      {"button": "Not now", "ref": "reminder_later", "links": ["Not now"]},
+      {"button": "Allow", "primary": true, "ref": "reminder_allow", "links": ["Allow"]}
+    ]}
+  }
+}

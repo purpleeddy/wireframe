@@ -1,0 +1,39 @@
+{
+  "id": "booked",
+  "title": "Booked",
+  "mode": "page",
+  "purpose": "Confirm the booking at once: what was booked, when to check in, and the code to show.",
+  "nav": {"tab": "rooms"},
+  "zones": [
+    {"key": "bar", "title": "Top bar", "why": "No way back: the sheet that led here is used up, and the booking exists.", "edge": "bottom"},
+    {"key": "body", "h": "fill", "title": "Confirmation", "why": "The result first, then the seat and the time, then what the reader needs at the desk."},
+    {"key": "actions", "title": "Actions", "why": "Done is the default, back to where the search began; the list of bookings is one tap further.", "edge": "top"}
+  ],
+  "links": [
+    {"label": "Open in Bookings", "target": "bookings", "zone": "actions"},
+    {"label": "Done", "target": "rooms", "zone": "actions"}
+  ],
+  "content": {
+    "bar": {"navbar": "Booking"},
+    "body": [
+      {"status": "Booked", "glyph": "done", "bold": true},
+      {"col": [
+        {"title": "{{bookings.0.room}} · seat {{bookings.0.seat}}"},
+        {"text": "{{bookings.0.date}} · {{bookings.0.time}}", "size": "sub", "tone": "mid"}
+      ], "gap": 2},
+      {"status": "Check-in open · until {{bookings.0.check_in_by}}", "glyph": "progress", "size": "sub"},
+      {"use": "code"},
+      {"kv": [
+        ["Where", "Help desk, {{library.desk}}"],
+        ["Booking", {"t": "{{bookings.0.id}}", "mono": true}],
+        ["Length", "{{bookings.0.length}}"]
+      ], "name": "facts", "ref": "check_in"},
+      {"limit": "Check-in: by {{bookings.0.check_in_by}} or the seat is released", "for": "facts"}
+    ],
+    "actions": {"row": [
+      {"link": "Open in Bookings", "ref": "open_bookings", "links": ["Open in Bookings"]},
+      {"spacer": "fill"},
+      {"button": "Done", "primary": true, "ref": "booked_done", "links": ["Done"]}
+    ], "align": "center"}
+  }
+}

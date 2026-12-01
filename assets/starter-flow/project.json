@@ -1,0 +1,12 @@
+{
+  "title": "Library seat booking · process",
+  "locale": "en",
+  "date": "2026-05-12",
+  "data": "fictional",
+  "formats": ["flow"],
+  "outline": {
+    "flow": {
+      "intro": "How a seat gets booked and taken up: who does what, in which order, and where it can go another way. A box opens to what it says and what it rests on."
+    }
+  }
+}

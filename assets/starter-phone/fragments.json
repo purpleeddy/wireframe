@@ -1,0 +1,22 @@
+{
+  "filters": {"row": [
+    {"chip": "{{view.date}}", "menu": true, "disabled": "{{off}}"},
+    {"chip": "{{view.slot}}", "menu": true, "disabled": "{{off}}"},
+    {"chip": "{{view.length}}", "menu": true, "disabled": "{{off}}"},
+    {"chip": "Silent", "disabled": "{{off}}"},
+    {"chip": "Socket", "disabled": "{{off}}"}
+  ], "gap": 8, "overflow": "scroll", "ref": "room_filters"},
+  "room": {
+    "lead": {"tile": "{{count(seats, room=$r.id, slot=$view.slot, taken=false)}}", "caps": "{{word}}", "disabled": "{{r.full}}"},
+    "t": "{{r.name}}",
+    "b": "{{count(seats, room=$r.id, slot=$view.slot)}} seats · until {{r.closes}}",
+    "trail": {"level": "{{r.noise}}", "step": "{{r.noise_step}}"},
+    "chevron": true, "ref": "room_row", "links": ["Open room"]
+  },
+  "seat_line": [{"each": "seats", "where": {"room": "{{rooms.1.id}}", "slot": "{{view.slot}}", "line": "{{line}}"}, "as": "s",
+                 "do": {"seat": "{{s.seat}}", "taken": "{{s.taken}}", "picked": "{{s.picked}}", "mark": "{{s.socket}}"}}],
+  "code": {"col": [
+    {"media": "Check-in code", "w": 180, "h": 180},
+    {"text": "Shown at the help desk", "size": "small", "tone": "mute"}
+  ], "align": "center", "gap": 8}
+}

@@ -1,0 +1,7 @@
+{
+  "forbid": ["TBD", "lorem ipsum", "Study hall"],
+  "one_word": [
+    {"word": "book", "not": ["reserve", "reservation"]},
+    {"word": "reader", "not": ["user", "patron"]}
+  ]
+}

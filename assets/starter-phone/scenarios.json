@@ -1,0 +1,37 @@
+{
+  "book-a-seat": {
+    "title": "Book a seat",
+    "goal": "A reader who wants to study this afternoon ends with a confirmed seat.",
+    "acceptance": "The confirmation names the seat, the time and the check-in window, with the code to show.",
+    "steps": [
+      {"screen": "rooms", "link": "Open room", "note": "The reader compares rooms by free seats and opens one."},
+      {"screen": "seats", "link": "Book seat", "note": "A seat is picked on the plan and held."},
+      {"screen": "book", "link": "Confirm booking", "note": "The sheet repeats what is booked and asks only for what can still change."},
+      {"screen": "reminder-ask", "link": "Allow", "note": "The booking is made; the app says what the reminder needs before the system asks."},
+      {"screen": "booked"}
+    ]
+  },
+  "cancel-a-booking": {
+    "title": "Cancel a booking",
+    "goal": "A reader gives up a seat they no longer need.",
+    "acceptance": "The booking has left the list, and the cancellation can still be taken back.",
+    "steps": [
+      {"screen": "bookings", "link": "Open booking", "note": "The reader finds the booking by its day and opens it."},
+      {"screen": "booking", "link": "Cancel booking", "note": "Giving the seat up stands apart from the facts, at the bottom edge."},
+      {"screen": "booking-cancel-ask", "link": "Cancel booking", "note": "Both choices say what they do, and keeping the booking is the default."},
+      {"screen": "bookings-cancelled"}
+    ]
+  },
+  "cancel-from-the-list": {
+    "title": "Cancel from the list",
+    "on": "phone-ios",
+    "goal": "A reader gives up a seat straight from the list, without opening the booking.",
+    "acceptance": "The booking has left the list, and the cancellation can still be taken back.",
+    "steps": [
+      {"screen": "bookings", "link": "Show Cancel"},
+      {"screen": "bookings-swiped", "link": "Cancel", "note": "The row moves aside and shows the one action behind it."},
+      {"screen": "cancel-ask", "link": "Cancel booking", "note": "The same question as on the booking, over the list."},
+      {"screen": "bookings-cancelled"}
+    ]
+  }
+}

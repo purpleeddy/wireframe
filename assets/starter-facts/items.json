@@ -1,0 +1,376 @@
+{
+  "service": {
+    "label": "Seat booking",
+    "what": "The rules a reader meets at Northbank Library, from booking a seat to losing the right to book.",
+    "own": ["Three areas, in the order a reader meets them"]
+  },
+
+  "booking": {
+    "label": "Booking a seat",
+    "parent": "service",
+    "what": "Rules that decide whether a seat can be booked, for how long, and how many at once.",
+    "own": ["The grouping into window, holds and limits"]
+  },
+  "window": {
+    "label": "Booking window",
+    "parent": "booking",
+    "what": "When a booking can be made and how its length is counted.",
+    "own": ["The grouping"]
+  },
+  "ahead-7": {
+    "label": "Booking opens seven days ahead",
+    "parent": "window",
+    "what": "A seat can be booked for today and for each of the next seven days; later days are not offered.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "Bookings are taken up to seven days before the day of use.",
+       "limit": "Does not say at what hour a new day opens for booking."}
+    ],
+    "related": ["blocks-30"]
+  },
+  "blocks-30": {
+    "label": "Seats are booked in 30-minute blocks",
+    "parent": "window",
+    "what": "Every booking starts on the hour or the half hour and is made of whole blocks.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "branch-visit", "supports": "The desk sheet lists seats in 30-minute blocks.",
+       "limit": "One branch on one day; the sheet may differ elsewhere."},
+      {"id": "booking-policy", "supports": "A booking is counted in blocks of 30 minutes.",
+       "limit": "Says nothing about a shorter last block before closing time."}
+    ],
+    "related": ["longest-4h"]
+  },
+  "longest-4h": {
+    "label": "One booking lasts four hours at most",
+    "parent": "window",
+    "what": "A reader who needs a seat for longer books a second time, which counts as a second active booking.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "The longest single booking is four hours.",
+       "limit": "Does not say whether two bookings may follow each other on the same seat."}
+    ],
+    "own": ["That a second booking counts as a second active one"],
+    "related": ["active-5"]
+  },
+  "holds": {
+    "label": "Holds",
+    "parent": "booking",
+    "what": "What happens between picking a seat and confirming the booking.",
+    "own": ["The grouping"]
+  },
+  "hold-15": {
+    "label": "A picked seat is held for 15 minutes",
+    "parent": "holds",
+    "what": "While the hold runs, the seat is shown as taken to every other reader; it ends at confirmation or when the time is up.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "service-brief", "supports": "A seat chosen online is kept for 15 minutes before it must be confirmed.",
+       "limit": "The brief sets the length, not what the reader is shown while it runs."}
+    ],
+    "related": ["hold-one", "hold-gone"]
+  },
+  "hold-one": {
+    "label": "A reader holds one seat at a time",
+    "parent": "holds",
+    "what": "Picking a second seat lets the first one go, so a single reader cannot keep a row of seats out of use.",
+    "fields": {"Applies to": "Every reader", "Status": "Under review"},
+    "own": ["Assumed: neither the brief nor the published rules mention a second hold"]
+  },
+  "hold-gone": {
+    "label": "A free seat can be gone at confirm",
+    "parent": "holds",
+    "what": "A seat counted as free on the room list is not held; another reader can take it before this one picks it.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "service-brief", "supports": "Free-seat counts are read when the list opens and are not kept up to the second.",
+       "limit": "Does not say how old a count may be."}
+    ],
+    "related": ["hold-15"]
+  },
+  "limits": {
+    "label": "Limits",
+    "parent": "booking",
+    "what": "How much one reader, or one kind of room, may be booked.",
+    "own": ["The grouping"]
+  },
+  "active-5": {
+    "label": "Five active bookings per reader",
+    "parent": "limits",
+    "what": "A booking is active from confirmation until its check-in or its release; a sixth is refused until one of them ends.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A reader may have five bookings that are still to come.",
+       "limit": "Does not define the moment a booking stops counting."}
+    ],
+    "own": ["The definition of active"],
+    "related": ["longest-4h", "missed-block"]
+  },
+  "group-two": {
+    "label": "Group rooms need two readers or more",
+    "parent": "limits",
+    "what": "A group room is booked whole, under one card, and the second reader is named at check-in.",
+    "fields": {"Applies to": "Group rooms", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "Group rooms are for two readers or more.",
+       "limit": "Does not say how the second reader is checked."},
+      {"id": "branch-visit", "supports": "Staff asked for a second card before handing over a group room.",
+       "limit": "Seen once; may be the habit of one desk."}
+    ]
+  },
+  "staff-desk": {
+    "label": "Staff can book for a reader at the desk",
+    "parent": "limits",
+    "what": "A booking made by staff counts against the same limits as one the reader makes online.",
+    "fields": {"Applies to": "Staff", "Status": "In force"},
+    "sources": [
+      {"id": "branch-visit", "supports": "A librarian booked a seat for a reader who had no phone.",
+       "limit": "Does not show whether the limits were checked."}
+    ],
+    "own": ["That the same limits apply"]
+  },
+
+  "using": {
+    "label": "Using a booking",
+    "parent": "service",
+    "what": "Rules from the moment a booking is confirmed until the seat is used, changed or lost.",
+    "own": ["The grouping into check-in, release and changes"]
+  },
+  "check-in": {
+    "label": "Check-in",
+    "parent": "using",
+    "what": "How a reader shows that the booked seat is taken up.",
+    "own": ["The grouping"]
+  },
+  "check-in-opens": {
+    "label": "Check-in opens 15 minutes before the start",
+    "parent": "check-in",
+    "what": "From then on the reader can check in and sit down, even if the seat's last booking has only just ended.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A reader may check in from 15 minutes before the booked time.",
+       "limit": "Does not say what happens when the seat is still in use."}
+    ],
+    "related": ["check-in-closes", "change-seat"]
+  },
+  "check-in-closes": {
+    "label": "Check-in closes 15 minutes after the start",
+    "parent": "check-in",
+    "what": "The window is 30 minutes long in all. A reader who arrives later finds the seat released.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A booking not taken up within 15 minutes of its start is given up.",
+       "limit": "The published text is from last year; the desk may apply a longer grace."},
+      {"id": "desk-log", "supports": "Seats were given away between 14 and 17 minutes after the start.",
+       "limit": "Forty entries from one term at one branch."}
+    ],
+    "related": ["check-in-opens", "release-missed"]
+  },
+  "check-in-desk": {
+    "label": "Check-in is at the desk, with the card",
+    "parent": "check-in",
+    "what": "The desk on floor 1 reads the library card and marks the booking as checked in.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "branch-visit", "supports": "Readers showed a card at the desk before going up to the rooms.",
+       "limit": "One branch; a branch without a staffed desk was not visited."}
+    ],
+    "related": ["check-in-code", "card-valid"]
+  },
+  "check-in-code": {
+    "label": "A code on the phone checks in",
+    "parent": "check-in",
+    "what": "The reader shows a code from the booking instead of the card, at the desk or at a reader by the door.",
+    "fields": {"Applies to": "Every reader", "Status": "Planned"},
+    "own": ["Proposed by this design; no source asks for it"],
+    "related": ["check-in-desk"]
+  },
+  "release": {
+    "label": "Release",
+    "parent": "using",
+    "what": "When a booked seat goes back to the other readers.",
+    "own": ["The grouping"]
+  },
+  "release-missed": {
+    "label": "A seat with no check-in is released",
+    "parent": "release",
+    "what": "When the check-in window closes, the seat is free for the rest of the booked time and the booking counts as missed.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A seat not taken up is released to other readers.",
+       "limit": "Does not say whether the reader is told."},
+      {"id": "desk-log", "supports": "Each released seat is logged with the card of the booking.",
+       "limit": "The log shows the release, not what the reader saw."}
+    ],
+    "related": ["check-in-closes", "missed-count", "release-told"]
+  },
+  "release-early": {
+    "label": "Leaving early frees the seat",
+    "parent": "release",
+    "what": "A reader who checks out before the end gives the remaining blocks back; they can be booked at once.",
+    "fields": {"Applies to": "Every reader", "Status": "Under review"},
+    "sources": [
+      {"id": "branch-visit", "supports": "A reader told the desk they were leaving and the seat was given to the next person.",
+       "limit": "Done by hand at the desk; nothing shows that it is a rule."}
+    ]
+  },
+  "changes": {
+    "label": "Changes",
+    "parent": "using",
+    "what": "What a reader may still change after confirming.",
+    "own": ["The grouping"]
+  },
+  "change-seat": {
+    "label": "A seat can be changed until check-in opens",
+    "parent": "changes",
+    "what": "The booking keeps its number and its time; only the seat, in the same room, is swapped.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A booking may be moved to another seat before its check-in time.",
+       "limit": "Does not say whether another room is allowed."}
+    ],
+    "own": ["Same room only"],
+    "related": ["check-in-opens"]
+  },
+  "cancel-early": {
+    "label": "Cancelling before check-in opens is free",
+    "parent": "changes",
+    "what": "The seat goes back to the other readers and nothing is counted against the reader.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "A booking cancelled before its check-in time is not a missed booking.",
+       "limit": "Says nothing about a booking cancelled minutes before."}
+    ],
+    "related": ["cancel-late"]
+  },
+  "cancel-late": {
+    "label": "Cancelling later counts as a miss",
+    "parent": "changes",
+    "what": "Once the check-in window is open, giving up the seat is treated like not turning up.",
+    "fields": {"Applies to": "Every reader", "Status": "Under review"},
+    "own": ["Assumed from the wording of the published rules; the desk was not asked"],
+    "related": ["cancel-early", "missed-count"]
+  },
+
+  "account": {
+    "label": "Reader account",
+    "parent": "service",
+    "what": "Rules that depend on the reader: the card, the missed bookings on it and the messages sent to it.",
+    "own": ["The grouping into missed check-ins, card and reminders"]
+  },
+  "missed": {
+    "label": "Missed check-ins",
+    "parent": "account",
+    "what": "How bookings that were not taken up add up, and what follows.",
+    "own": ["The grouping"]
+  },
+  "missed-count": {
+    "label": "A missed check-in is counted for 30 days",
+    "parent": "missed",
+    "what": "The count on the reader's account goes down again as each miss turns 30 days old.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "Missed bookings are kept on the account for 30 days.",
+       "limit": "Does not say whether the day of the miss is day one."}
+    ],
+    "related": ["release-missed", "missed-block"]
+  },
+  "missed-block": {
+    "label": "Three misses block booking for seven days",
+    "parent": "missed",
+    "what": "Bookings already made stay; only new ones are refused until the block ends.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "After three missed bookings a reader cannot book for seven days.",
+       "limit": "Does not say what happens to bookings made before the block."},
+      {"id": "desk-log", "supports": "Blocked cards still appear with later check-ins.",
+       "limit": "Four cases; the bookings may have been made by staff."}
+    ],
+    "related": ["missed-count", "missed-lift", "active-5"]
+  },
+  "missed-lift": {
+    "label": "The desk can lift a block",
+    "parent": "missed",
+    "what": "Staff end a block early when the reader gives a reason, and the misses stay on the account.",
+    "fields": {"Applies to": "Staff", "Status": "In force"},
+    "sources": [
+      {"id": "branch-visit", "supports": "A librarian removed a block for a reader whose train had been cancelled.",
+       "limit": "One case; no written rule was shown."}
+    ],
+    "related": ["missed-block"]
+  },
+  "card": {
+    "label": "Library card",
+    "parent": "account",
+    "what": "What kind of card a booking needs and what a card that runs out does to it.",
+    "own": ["The grouping"]
+  },
+  "card-valid": {
+    "label": "Booking needs a valid library card",
+    "parent": "card",
+    "what": "The booking is tied to the card number, which is what the desk reads at check-in.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "Seats are booked with a library card.",
+       "limit": "Does not say whether a card from another branch counts."},
+      {"id": "service-brief", "supports": "The service signs a reader in with the card number.",
+       "limit": "Covers signing in, not the check at the desk."}
+    ],
+    "related": ["check-in-desk"]
+  },
+  "card-day": {
+    "label": "A day pass books for that day only",
+    "parent": "card",
+    "what": "A visitor with a day pass can book and check in on the day the pass was issued, and not ahead.",
+    "fields": {"Applies to": "Day pass holders", "Status": "In force"},
+    "sources": [
+      {"id": "booking-policy", "supports": "Day passes give access to the reading rooms on the day of issue.",
+       "limit": "Mentions access, not booking; the link is the author's reading."}
+    ],
+    "own": ["That access on the day includes booking on the day"]
+  },
+  "card-expired": {
+    "label": "An expired card keeps its bookings",
+    "parent": "card",
+    "what": "Bookings made while the card was valid can still be used; new ones need the card renewed.",
+    "fields": {"Applies to": "Every reader", "Status": "Under review"},
+    "own": ["Assumed; to be asked at the desk"]
+  },
+  "reminders": {
+    "label": "Reminders",
+    "parent": "account",
+    "what": "Messages the service sends about a booking.",
+    "own": ["The grouping"]
+  },
+  "remind-before": {
+    "label": "A reminder goes out before check-in opens",
+    "parent": "reminders",
+    "what": "It is sent 15 minutes before the window opens and names the room, the seat and the time to check in by.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "service-brief", "supports": "The service reminds a reader of each booking before it starts.",
+       "limit": "Sets no time; the 15 minutes are the author's."}
+    ],
+    "own": ["Sent 15 minutes before the window opens"],
+    "related": ["check-in-opens", "remind-off"]
+  },
+  "remind-off": {
+    "label": "A reader can turn reminders off",
+    "parent": "reminders",
+    "what": "The choice is made per booking on the booking sheet and for all bookings on the account.",
+    "fields": {"Applies to": "Every reader", "Status": "In force"},
+    "sources": [
+      {"id": "service-brief", "supports": "Reminders are optional.",
+       "limit": "Does not say where the choice is made."}
+    ],
+    "own": ["Per booking and for the whole account"]
+  },
+  "release-told": {
+    "label": "A released seat is reported to the reader",
+    "parent": "reminders",
+    "what": "When a seat is released, the reader gets one message with the new count of missed check-ins.",
+    "fields": {"Applies to": "Every reader", "Status": "Planned"},
+    "own": ["Proposed by this design; the published rules leave it open"],
+    "related": ["release-missed", "missed-count"]
+  }
+}

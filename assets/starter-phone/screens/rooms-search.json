@@ -1,0 +1,28 @@
+{
+  "id": "rooms-search",
+  "title": "Rooms · searching",
+  "mode": "state",
+  "state_of": "rooms",
+  "purpose": "Type a part of a room's name and see the rooms that match, with their counts.",
+  "keyboard": {"type": "text", "return": "Search"},
+  "hide": {
+    "Cancel search": null,
+    "Search rooms": "The search is open already.",
+    "Open next booking": "The list holds matches only.",
+    "Bookings": "The keyboard covers the tab bar."
+  },
+  "patch": [
+    {"zone": "bar", "content": {"row": [
+      {"field": "group", "icon": "search", "focus": true, "w": "fill"},
+      {"link": "Cancel", "bold": true, "ref": "search_cancel", "links": ["Cancel search"]}
+    ], "align": "center"}},
+    {"zone": "filters", "content": null},
+    {"zone": "list", "content": [
+      {"label": "{{count(rooms, kind=group)}} rooms"},
+      {"list": [
+        {"each": "rooms", "where": {"kind": "group", "full": false}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "free"}}},
+        {"each": "rooms", "where": {"kind": "group", "full": true}, "as": "r", "do": {"use": "room", "with": {"r": "{{r}}", "word": "full"}}}
+      ]}
+    ]}
+  ]
+}

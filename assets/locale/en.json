@@ -1,0 +1,176 @@
+{
+  "caption": {"fictional": "Example data · fictional names and values · static wireframe", "facts": "Example data · invented items and sources", "flow": "Example data · invented steps and sources"},
+  "lint": {
+    "filler": ["please note", "note that", "simply", "basically", "in order to", "feel free to", "of course", "as you can see", "it should be noted", "kindly", "easily"],
+    "rationale": ["because", "so that", "designed to", "this lets", "this allows", "the reason", "we chose", "makes it easier", "intended to"],
+    "stiff": [],
+    "plain_end": [],
+    "polite_end": []
+  },
+  "flow": {
+    "entries": {"launch": "Launch", "notification": "Notification", "link": "Link"},
+    "back": "back → {screen}",
+    "transitions": {"back": "back", "replace": "replaces", "external": "leaves the app"}
+  },
+  "shell": {
+    "nav": {"overview": "Overview", "gallery": "All frames", "board": "Board", "walkthrough": "Walkthrough", "wireflow": "Flow maps", "sitemap": "Site map", "treemap": "Tree map", "catalog": "Catalog", "flow": "Diagrams"},
+    "positions": "Show element positions",
+    "modes": {"page": "Page", "view": "View of a page", "state": "State of a page", "sheet": "Sheet over a page", "dialog": "Dialog over a page"},
+    "canvases": {"desktop": "Desktop", "phone": "Phone", "phone-ios": "iOS", "phone-android": "Android"},
+    "mode_groups": {"state": "Other states", "sheet": "Sheets", "view": "Other views", "page": "Other pages", "dialog": "Dialogs"},
+    "kinds": {"navigation": "Navigation", "action": "Action", "control": "Control", "data": "Data", "structure": "Structure"},
+    "basis": {"observed": "Observed", "documented": "Documented", "contract": "Contract", "convention": "Convention", "own": "Own design"},
+    "conventions": {"back-link": "back link", "close": "close control", "cancel": "cancel button", "sheet-header": "sheet header", "dimmed-backdrop": "dimmed backdrop", "pagination": "pagination", "search-field": "search field"},
+    "note": {
+      "title": "Purpose and basis",
+      "close": "Close",
+      "element": "{screen} · element {n}",
+      "purpose": "Purpose",
+      "zone": "Zone",
+      "basis": "Basis",
+      "own_always": "Position, size and order are the designer's own, whatever the sources show.",
+      "sources": "Sources",
+      "no_sources": "No source backs this element: all of it, position, size and order included, is the designer's own.",
+      "convention_only": "Follows a common convention; position, size and order are the designer's own.",
+      "supports": "Supports:",
+      "limit": "Limit:",
+      "actions": "Next actions",
+      "alt": "without the gesture: {link}",
+      "no_alt": "no other way: {why}"
+    },
+    "board": {
+      "single": "Single view",
+      "frame_alt": "Wireframe: {title}",
+      "notes": "Zones and elements",
+      "full": "Full length",
+      "fold": "Dashed line with a notch at each edge: where the first screen ends.",
+      "draft": "Draft, not wired in yet: {why}",
+      "only": "{canvas} only"
+    },
+    "row": {
+      "count": "{n} frames",
+      "notes": "{zones} zones · {elements} elements",
+      "notice": "Example data · static wireframes"
+    },
+    "overview": {
+      "details": "Detail screens",
+      "strip_help": "a cell opens its frame here",
+      "gallery_link": "All {n} frames"
+    },
+    "overlay": {
+      "prev": "Previous frame",
+      "next": "Next frame",
+      "close": "Close",
+      "count": "{i} of {n}",
+      "help": "← → other frames of the strip · select an element for its purpose and basis · Esc closes the note, then this view"
+    },
+    "gallery": {
+      "title": "All frames",
+      "intro": "Every screen, state and sheet of the document: {n} frames.",
+      "search": "Find a frame",
+      "empty": "No frame matches."
+    },
+    "single": {
+      "back": "Back",
+      "back_overview": "Back to the overview",
+      "back_gallery": "Back to all frames",
+      "back_board": "Back to the board",
+      "back_walkthrough": "Back to the walkthrough",
+      "back_wireflow": "Back to the map",
+      "back_sitemap": "Back to the site map"
+    },
+    "walkthrough": {
+      "pick": "Scenario",
+      "count": "Scenario {i} of {n} · {steps} steps",
+      "acceptance": "Done when",
+      "steps": "Steps",
+      "step": "Step {i} of {n}",
+      "moves": {"same": "Stays on the same page", "sheet": "Opens a sheet over the page", "page": "Goes to another page", "dialog": "Opens a dialog over the page"}
+    },
+    "wireflow": {
+      "count": "Map {i} of {n} · {screens} screens · {arrows} arrows",
+      "map_label": "Map: {title}",
+      "legend": "Dot: a tap starts the arrow · ringed dot: another gesture, named on the arrow · clock: happens by itself · open arrowhead: goes back · dashed box: the screen is on another map",
+      "edges": "Arrows as a list",
+      "tap": "Tap",
+      "push": "goes to the next screen",
+      "entry_back": "back returns to {screen}",
+      "stub": "{screen}, on the map {map}"
+    },
+    "sitemap": {
+      "kinds": {"page": "Page", "tab": "Tab", "view": "View", "state": "State", "sheet": "Sheet", "dialog": "Dialog", "group": "Group"},
+      "no_frame": "no frame",
+      "folded": "{n} folded",
+      "frame": "Open frame",
+      "label": "Site map: {title}",
+      "count": "{n} entries · {levels} levels",
+      "unfold": "Unfold all",
+      "fold": "Fold to two levels",
+      "notes": "Explanations",
+      "list": "The site map as a list",
+      "help": "Select a name for what it is for and the link to its frame · the box before a name folds what is under it · ↑ ↓ ← → move through the tree"
+    },
+    "footer": {
+      "date": "Document date {date}.",
+      "fictional": "Names and values in the frames are invented examples.",
+      "static": "The frames are static wireframes: nothing in them runs.",
+      "orientation": "Drawn upright only. {why}",
+      "fictional_items": "The items and their sources are invented examples.",
+      "fictional_flow": "The diagrams and their sources are invented examples."
+    },
+    "gestures": {"long-press": "Long press", "swipe-left": "Swipe left", "swipe-right": "Swipe right", "swipe-up": "Swipe up", "swipe-down": "Swipe down", "auto": "Happens by itself"},
+    "transitions": {"modal": "opens over this screen", "back": "goes back", "none": "stays on this screen", "tab": "switches tab", "replace": "replaces this screen, with no way back", "external": "leaves the app"},
+    "facts": {
+      "title": "Item and its basis",
+      "basis": "Basis",
+      "own": "Own",
+      "what": "What it is",
+      "own_items": "The author's own",
+      "sources": "Sources",
+      "no_sources": "No source backs this item. It is the author's own statement.",
+      "related": "Related items",
+      "structure": "The grouping and the order of the items are the author's own, whatever the sources show.",
+      "search": "Find an item",
+      "in_treemap": "In the tree",
+      "in_catalog": "In the catalog",
+      "none": "—"
+    },
+    "treemap": {
+      "folded": "{n} items",
+      "label": "Tree: {title}",
+      "count": "{n} items · {levels} levels",
+      "found": "{n} of {m} items match",
+      "empty": "No item matches.",
+      "fold": "Fold all",
+      "unfold": "Unfold all",
+      "list": "The tree as a list",
+      "help": "Select an item for what it is and its basis · the box after a branch folds it · ↑ ↓ ← → move through the tree"
+    },
+    "catalog": {
+      "tabs": "Groups",
+      "item": "Item",
+      "all": "All",
+      "count": "{n} rows",
+      "found": "{n} of {m} rows",
+      "empty": "No row matches.",
+      "open": "Unfold all",
+      "close": "Fold all"
+    },
+    "flow": {
+      "kinds": {"decision": "Decision", "store": "Store", "external": "External", "start": "Start", "end": "End"},
+      "status": {"planned": "Planned", "optional": "Optional"},
+      "count": "Diagram {i} of {n} · {boxes} boxes · {arrows} arrows",
+      "label": "Diagram: {title}",
+      "legend": "Number: a step, in the order of the list below · grey box: where it starts or ends · dashed: outside the product, optional or planned, as the box or the arrow says · open arrowhead: goes back to an earlier step",
+      "steps": "Steps",
+      "step": "Step {n}",
+      "edges": "Arrows as a list",
+      "title": "Box and its basis",
+      "open": "{label}: what it says and what it rests on",
+      "what": "What happens here",
+      "own": "The author's own",
+      "no_sources": "No source backs this. It is the author's own statement.",
+      "leads": "Leads to"
+    }
+  }
+}

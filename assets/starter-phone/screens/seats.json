@@ -1,0 +1,73 @@
+{
+  "id": "seats",
+  "title": "Seats of a room",
+  "mode": "page",
+  "purpose": "Pick one seat in a room for one time block and hold it.",
+  "nav": {"tab": "rooms", "parent": "rooms"},
+  "scroll": true,
+  "zones": [
+    {"key": "bar", "title": "Top bar", "why": "Which room this is, and the way back to the list.", "edge": "bottom"},
+    {"key": "when", "title": "When", "why": "Fixed above the plan, because the day, the length and the start decide which seats the plan can offer.", "edge": "bottom"},
+    {"key": "map", "h": "fill", "title": "Seat plan", "why": "The part that scrolls: the room as it stands, since a reader chooses a seat by where it is. The plan is as of the time shown: a free seat can be gone when the reader confirms."},
+    {"key": "action", "title": "Your pick", "why": "Fixed at the bottom edge, so the held seat and the way to book it stay in view while other seats are tried.", "edge": "top"}
+  ],
+  "links": [
+    {"label": "Rooms", "target": "rooms", "zone": "bar"},
+    {"label": "16:00", "target": "seats-full", "zone": "when", "condition": "No seat is free in that block"},
+    {"label": "Try 15:30", "target": "seats", "zone": "map"},
+    {"label": "Other rooms", "target": "rooms", "zone": "map"},
+    {"label": "Book seat", "target": "book", "zone": "action", "condition": "A seat is picked"}
+  ],
+  "hide": {
+    "Try 15:30": "Offered only where a block has no free seat.",
+    "Other rooms": "Offered only where a block has no free seat."
+  },
+  "content": {
+    "bar": {"navbar": "{{rooms.1.name}}", "back": {"ref": "back_rooms", "links": ["Rooms"]}},
+    "when": {"col": [
+      {"row": [
+        {"chip": "{{view.date}}", "menu": true},
+        {"chip": "{{view.length}}", "menu": true},
+        {"spacer": "fill"},
+        {"text": "{{count(seats, room=$rooms.1.id, slot=$view.slot, taken=false)}} of {{count(seats, room=$rooms.1.id, slot=$view.slot)}} free", "size": "small", "tone": "mute"}
+      ], "gap": 8, "align": "center"},
+      {"row": [
+        {"each": "slots", "as": "s", "do": {"chip": "{{s.time}}", "selected": "{{s.picked}}"}}
+      ], "gap": 8, "overflow": "scroll", "ref": "slot_strip", "links": ["16:00"]}
+    ], "gap": 16},
+    "map": [
+      {"row": [
+        {"col": [{"label": "Floor"}, {"text": "{{rooms.1.floor}}"}], "gap": 2, "w": "fill"},
+        {"rule": "hair"},
+        {"col": [{"label": "Noise"}, {"level": "{{rooms.1.noise}}", "step": "{{rooms.1.noise_step}}"}], "gap": 2, "w": "fill"},
+        {"rule": "hair"},
+        {"col": [{"label": "Closes"}, {"text": "{{rooms.1.closes}}"}], "gap": 2, "w": "fill"}
+      ], "align": "top", "name": "facts", "ref": "room_facts"},
+      {"col": [
+        {"plan": [
+          [{"use": "seat_line", "with": {"line": 1}}],
+          [{"block": "A", "span": 4}],
+          [{"use": "seat_line", "with": {"line": 2}}],
+          null,
+          [{"use": "seat_line", "with": {"line": 3}}],
+          [{"block": "B", "span": 4}],
+          [{"use": "seat_line", "with": {"line": 4}}],
+          null,
+          [{"use": "seat_line", "with": {"line": 5}}],
+          [{"block": "C", "span": 4}],
+          [{"use": "seat_line", "with": {"line": 6}}]
+        ], "walls": {"top": "Window", "bottom": {"door": "Entrance", "at": "end"}},
+         "legend": {"free": "Free", "taken": "Taken", "picked": "Your pick", "mark": "Socket"}, "name": "seat_map", "ref": "seat_map"}
+      ], "align": "center"},
+      {"limit": "Seat plan: as of {{view.as_of}} · a free seat can be gone at confirm", "for": "seat_map"}
+    ],
+    "action": {"row": [
+      {"col": [
+        {"text": "{{view.pick}}", "bold": true},
+        {"status": "{{view.hold}}", "glyph": "{{view.hold_glyph}}", "size": "sub"}
+      ], "gap": 2, "w": "hug", "ref": "seat_pick"},
+      {"spacer": "fill"},
+      {"button": "Book seat", "primary": true, "disabled": "{{view.no_pick}}", "name": "book_button", "ref": "book_seat", "links": ["Book seat"]}
+    ], "align": "center"}
+  }
+}

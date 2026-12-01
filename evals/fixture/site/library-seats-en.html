@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Library seat booking</title>
+<!-- Eval fixture for the public clone case (evals/en-2-clone-fixture). Invented library, invented data. Self-contained: no request leaves the file. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", sans-serif; color: #1d2a3a; background: #f4f7fb; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header { background: #0f5fa8; color: #fff; }
+  header .wrap { display: flex; align-items: center; height: 72px; gap: 32px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #ffd34d, #ff8a3d); }
+  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  nav a { font-size: 15px; opacity: .92; }
+  .account { margin-left: auto; display: flex; gap: 12px; }
+  .account a { border: 1px solid rgba(255,255,255,.6); border-radius: 18px; padding: 7px 16px; font-size: 14px; }
+  .hero { background: linear-gradient(120deg, #1a73c9, #33a0e8); color: #fff; padding: 40px 0 56px; }
+  .hero h1 { margin: 0 0 8px; font-size: 30px; }
+  .hero p { margin: 0 0 24px; opacity: .9; }
+  form.search { display: flex; gap: 10px; background: #fff; padding: 12px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+  form.search input, form.search select { border: 1px solid #c9d6e4; border-radius: 8px; padding: 12px; font-size: 15px; }
+  form.search input[type=search] { flex: 1; }
+  form.search button { background: #ff8a3d; color: #fff; border: 0; border-radius: 8px; padding: 0 28px; font-size: 15px; font-weight: 700; }
+  main .wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding-top: 36px; padding-bottom: 48px; }
+  h2 { font-size: 20px; margin: 0 0 16px; }
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .room { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,95,168,.12); }
+  .room .photo { height: 120px; background: linear-gradient(160deg, #9bc9f0, #e8f2fb); }
+  .room .body { padding: 14px; }
+  .room h3 { margin: 0 0 6px; font-size: 16px; }
+  .room .free { color: #0f8a4b; font-weight: 700; font-size: 14px; }
+  .room .hours { color: #6b7a8c; font-size: 13px; margin: 4px 0 12px; }
+  .room a.book { display: block; text-align: center; background: #0f5fa8; color: #fff; border-radius: 8px; padding: 9px; font-size: 14px; }
+  aside section { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  aside ul { list-style: none; margin: 0; padding: 0; }
+  aside li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e6edf4; font-size: 14px; }
+  aside li span { color: #8a97a6; white-space: nowrap; }
+  .banner { height: 120px; border-radius: 12px; background: linear-gradient(120deg, #ffd34d, #ffb03d); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  footer { background: #1d2a3a; color: #b8c4d2; font-size: 13px; padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; }
+  footer ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 720px) {
+    header .wrap { height: 60px; gap: 12px; }
+    nav { display: none; }
+    .menu-button { display: block !important; }
+    main .wrap { grid-template-columns: 1fr; }
+    .rooms { grid-template-columns: 1fr 1fr; }
+    form.search { flex-wrap: wrap; }
+    form.search input[type=search] { flex-basis: 100%; }
+    footer .wrap { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark" role="img" aria-label="Library logo"></span>Sample Library</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#seats">Book a seat</a></li>
+        <li><a href="#rooms">Reading rooms</a></li>
+        <li><a href="#rules">House rules</a></li>
+        <li><a href="#notice">Notices</a></li>
+      </ul>
+    </nav>
+    <div class="account">
+      <button class="menu-button" style="display:none" aria-label="Open menu">Menu</button>
+      <a href="#login">Sign in</a>
+      <a href="#my">My bookings</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Find a place to study today</h1>
+    <p>Choose a reading room and book a seat in 30-minute blocks.</p>
+    <form class="search" role="search" onsubmit="return false">
+      <input type="search" name="q" placeholder="Search by room name or floor" aria-label="Find a room">
+      <select name="date" aria-label="Date">
+        <option>Today, 21 Nov</option>
+        <option>Tomorrow, 22 Nov</option>
+      </select>
+      <select name="time" aria-label="Time">
+        <option>From 14:00</option>
+        <option>From 15:00</option>
+      </select>
+      <button type="submit">Find free seats</button>
+    </form>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <section id="rooms" aria-labelledby="rooms-title">
+      <h2 id="rooms-title">Reading rooms</h2>
+      <div class="rooms">
+        <article class="room"><div class="photo" role="img" aria-label="Photo of Reading Room 1"></div><div class="body"><h3>Reading Room 1</h3><div class="free">18 seats free</div><div class="hours">2nd floor · until 22:00</div><a class="book" href="#seats/1">Choose a seat</a></div></article>
+        <article class="room"><div class="photo" role="img" aria-label="Photo of Reading Room 2"></div><div class="body"><h3>Reading Room 2</h3><div class="free">6 seats free</div><div class="hours">2nd floor · until 22:00</div><a class="book" href="#seats/2">Choose a seat</a></div></article>
+        <article class="room"><div class="photo" role="img" aria-label="Photo of the Laptop Room"></div><div class="body"><h3>Laptop Room</h3><div class="free">11 seats free</div><div class="hours">3rd floor · until 21:00</div><a class="book" href="#seats/3">Choose a seat</a></div></article>
+        <article class="room"><div class="photo" role="img" aria-label="Photo of the Quiet Room"></div><div class="body"><h3>Quiet Room</h3><div class="free">3 seats free</div><div class="hours">3rd floor · until 20:00</div><a class="book" href="#seats/4">Choose a seat</a></div></article>
+        <article class="room"><div class="photo" role="img" aria-label="Photo of the Group Study Rooms"></div><div class="body"><h3>Group Study Rooms</h3><div class="free">2 rooms free</div><div class="hours">4th floor · until 21:00</div><a class="book" href="#seats/5">Choose a room</a></div></article>
+        <article class="room"><div class="photo" role="img" aria-label="Photo of the Children's Room"></div><div class="body"><h3>Children's Room</h3><div class="free">9 seats free</div><div class="hours">1st floor · until 18:00</div><a class="book" href="#seats/6">Choose a seat</a></div></article>
+      </div>
+    </section>
+
+    <aside>
+      <section id="notice" aria-labelledby="notice-title">
+        <h2 id="notice-title">Notices</h2>
+        <ul>
+          <li><a href="#notice/1">3rd-floor rooms close on 28 Nov for electrical work</a><span>11.19</span></li>
+          <li><a href="#notice/2">More seats with sockets in the Laptop Room</a><span>11.15</span></li>
+          <li><a href="#notice/3">Longer opening hours during exams</a><span>11.10</span></li>
+          <li><a href="#notice/4">Missed check-ins release the seat</a><span>11.02</span></li>
+        </ul>
+      </section>
+      <a class="banner" href="#event">Sign up for the winter reading marathon</a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Sample Library · an invented page for evals</div>
+    <ul>
+      <li><a href="#privacy">Privacy policy</a></li>
+      <li><a href="#terms">Terms of use</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

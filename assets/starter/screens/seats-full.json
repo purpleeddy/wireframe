@@ -1,0 +1,23 @@
+{
+  "id": "seats-full",
+  "title": "Seats of a room · block full",
+  "mode": "state",
+  "state_of": "seats",
+  "purpose": "Show that a time block has no free seat, and that nothing can be booked in it.",
+  "world": {"view.slot": "16:00", "view.until": "18:00"},
+  "hide": {"Book seat": "No seat is free in this block, so there is nothing to book."},
+  "patch": [
+    {"zone": "pick", "content": [
+      {"label": "Your pick"},
+      {"status": "No seat picked", "glyph": "none"},
+      {"rule": "hair"},
+      {"text": "{{rooms.1.name}}: full at {{view.slot}}"},
+      {"spacer": "fill"},
+      {"row": [
+        {"text": "Book seat: no free seat at {{view.slot}}", "size": 11, "tone": "mute"},
+        {"spacer": "fill"},
+        {"button": "Book seat", "disabled": true}
+      ]}
+    ]}
+  ]
+}

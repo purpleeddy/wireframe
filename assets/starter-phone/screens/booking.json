@@ -1,0 +1,45 @@
+{
+  "id": "booking",
+  "title": "Booking",
+  "mode": "page",
+  "purpose": "Read one booking in full, show its code at the desk, and give it up if plans change.",
+  "nav": {"tab": "bookings", "parent": "bookings"},
+  "scroll": true,
+  "zones": [
+    {"key": "bar", "title": "Top bar", "why": "The way back to the list.", "edge": "bottom"},
+    {"key": "detail", "h": "fill", "title": "Details", "why": "The day and the time first, since that is what the reader opens a booking for; then the code to show, then how to check in."},
+    {"key": "actions", "title": "Actions", "why": "At the bottom edge and apart from the facts. Neither is solid: before the check-in window opens, nothing here is the one thing to do.", "edge": "top"}
+  ],
+  "links": [
+    {"label": "Bookings", "target": "bookings", "zone": "bar"},
+    {"label": "Add to calendar", "target": "booking", "zone": "actions", "transition": "external"},
+    {"label": "Cancel booking", "target": "booking-cancel-ask", "zone": "actions"}
+  ],
+  "content": {
+    "bar": {"navbar": "Booking", "back": {"ref": "back_bookings", "links": ["Bookings"]}},
+    "detail": [
+      {"col": [
+        {"title": "{{bookings.1.date}} · {{bookings.1.time}}"},
+        {"text": "{{bookings.1.room}}, Floor {{bookings.1.floor}} · seat {{bookings.1.seat}}", "size": "sub", "tone": "mid"}
+      ], "gap": 2},
+      {"status": "{{bookings.1.state}}", "glyph": "{{bookings.1.glyph}}", "size": "sub"},
+      {"use": "code"},
+      {"label": "Check-in"},
+      {"kv": [
+        ["Window", "{{bookings.1.check_in}}"],
+        ["Where", "Help desk, {{library.desk}}"]
+      ], "name": "check_in", "ref": "check_in"},
+      {"label": "Booking"},
+      {"kv": [
+        ["Number", {"t": "{{bookings.1.id}}", "mono": true}],
+        ["Length", "{{bookings.1.length}}"],
+        ["Booked", "{{bookings.1.booked}}"]
+      ]},
+      {"limit": "Check-in: by {{bookings.1.check_in_by}} or the seat is released", "for": "check_in"}
+    ],
+    "actions": {"row": [
+      {"button": "Add to calendar", "w": "fill", "ref": "add_calendar", "links": ["Add to calendar"]},
+      {"button": "Cancel booking", "w": "fill", "ref": "cancel_booking", "links": ["Cancel booking"]}
+    ]}
+  }
+}

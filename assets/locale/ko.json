@@ -1,0 +1,168 @@
+{
+  "caption": {"fictional": "예시 데이터 · 가상의 이름과 값 · 정지 와이어프레임", "facts": "예시 데이터 · 지어낸 항목과 출처", "flow": "예시 데이터 · 지어낸 단계와 출처"},
+  "lint": {
+    "filler": ["참고로", "단순히", "기본적으로", "손쉽게", "간단히", "물론", "보시다시피", "아래 버튼을 눌러"],
+    "rationale": ["때문에", "하기 위해", "위해서", "하도록 설계", "이유는", "덕분에"],
+    "stiff": ["유지하며", "식별", "에 대한", "에 대해", "을 통해", "를 통해", "것이 가능", "가능하게 하", "수행하", "활용하여", "기반으로", "측면에서", "효율적으로", "원활하게", "직관적"],
+    "plain_end": ["다"],
+    "polite_end": ["니다"]
+  },
+  "flow": {
+    "entries": {"launch": "앱 실행", "notification": "알림", "link": "링크"},
+    "back": "뒤로 → {screen}",
+    "transitions": {"back": "뒤로", "replace": "대체", "external": "앱 밖으로"}
+  },
+  "shell": {
+    "nav": {"overview": "개요", "gallery": "전체 화면", "board": "보드", "walkthrough": "시나리오", "wireflow": "흐름도", "sitemap": "사이트맵", "treemap": "분류도", "catalog": "근거 목록", "flow": "다이어그램"},
+    "positions": "요소 위치 표시",
+    "modes": {"page": "페이지", "view": "페이지의 다른 보기", "state": "페이지의 다른 상태", "sheet": "페이지 위에 여는 시트", "dialog": "페이지 위에 띄우는 대화 상자"},
+    "canvases": {"desktop": "데스크톱", "phone": "휴대폰", "phone-ios": "iOS", "phone-android": "Android"},
+    "mode_groups": {"state": "다른 상태", "sheet": "시트", "view": "다른 보기", "page": "다른 페이지", "dialog": "대화 상자"},
+    "kinds": {"navigation": "누르면 화면 이동", "action": "누르면 실행", "control": "고르거나 입력", "data": "읽는 정보", "structure": "묶음"},
+    "basis": {"observed": "관찰", "documented": "문서", "contract": "계약", "convention": "관례", "own": "설계자가 정함"},
+    "conventions": {"back-link": "뒤로 가기 링크", "close": "닫기", "cancel": "취소 단추", "sheet-header": "시트 머리", "dimmed-backdrop": "흐린 배경", "pagination": "페이지 넘김", "search-field": "검색 입력란"},
+    "note": {
+      "title": "목적과 근거",
+      "close": "닫기",
+      "element": "{screen} 화면 · {n}번 요소",
+      "purpose": "목적",
+      "zone": "위치",
+      "basis": "근거",
+      "own_always": "위치·크기·순서는 출처와 관계없이 설계자가 정했습니다.",
+      "sources": "출처",
+      "no_sources": "근거 자료 없음 — 위치·크기·순서까지 설계자가 정했습니다.",
+      "convention_only": "관례를 따름 — 위치·크기·순서는 설계자가 정했습니다.",
+      "supports": "뒷받침하는 것:",
+      "limit": "한계:",
+      "actions": "여기서 가는 곳",
+      "alt": "제스처 없이: {link}",
+      "no_alt": "다른 방법 없음: {why}"
+    },
+    "board": {
+      "single": "단독 보기",
+      "frame_alt": "와이어프레임: {title}",
+      "notes": "영역과 요소",
+      "full": "전체 길이",
+      "fold": "양 끝에 홈이 있는 점선: 첫 화면이 끝나는 자리입니다.",
+      "draft": "초안 · 아직 연결하지 않음: {why}",
+      "only": "{canvas} 전용"
+    },
+    "row": {
+      "count": "화면 {n}개",
+      "notes": "영역 {zones}개 · 요소 {elements}개",
+      "notice": "예시 데이터 · 정지 와이어프레임"
+    },
+    "overview": {
+      "details": "세부 화면",
+      "strip_help": "칸을 누르면 이 자리에서 크게 엽니다",
+      "gallery_link": "전체 화면 {n}개"
+    },
+    "overlay": {
+      "prev": "이전 화면",
+      "next": "다음 화면",
+      "close": "닫기",
+      "count": "{n}개 중 {i}번째",
+      "help": "← → 같은 줄의 다른 화면 · 요소를 누르면 목적과 근거 · Esc는 근거를 먼저 닫고, 다시 누르면 이 보기를 닫습니다"
+    },
+    "gallery": {
+      "title": "전체 화면",
+      "intro": "문서의 모든 화면 · 상태 · 시트 {n}개입니다.",
+      "search": "화면 찾기",
+      "empty": "맞는 화면이 없습니다."
+    },
+    "single": {"back": "돌아가기", "back_overview": "개요로 돌아가기", "back_gallery": "전체 화면으로 돌아가기", "back_board": "보드로 돌아가기", "back_walkthrough": "시나리오로 돌아가기", "back_wireflow": "흐름도로 돌아가기", "back_sitemap": "사이트맵으로 돌아가기"},
+    "walkthrough": {
+      "pick": "시나리오",
+      "count": "시나리오 {n}개 중 {i}번째 · {steps}단계",
+      "acceptance": "완료 기준",
+      "steps": "단계",
+      "step": "{n}단계 중 {i}단계",
+      "moves": {"same": "같은 페이지 안에서 전환", "sheet": "페이지 위에 시트 열기", "page": "다른 페이지로 이동", "dialog": "페이지 위에 대화 상자 열기"}
+    },
+    "wireflow": {
+      "count": "흐름도 {n}개 중 {i}번째 · 화면 {screens}개 · 화살표 {arrows}개",
+      "map_label": "흐름도: {title}",
+      "legend": "점: 눌러서 시작하는 화살표 · 고리 안의 점: 다른 제스처(화살표에 적음) · 시계: 저절로 일어남 · 열린 화살촉: 뒤로 돌아감 · 점선 상자: 다른 흐름도에 있는 화면",
+      "edges": "화살표 목록",
+      "tap": "누르기",
+      "push": "다음 화면으로 이동",
+      "entry_back": "뒤로 가면 {screen}",
+      "stub": "{screen} · 흐름도 {map}"
+    },
+    "sitemap": {
+      "kinds": {"page": "페이지", "tab": "탭", "view": "보기", "state": "상태", "sheet": "시트", "dialog": "대화 상자", "group": "묶음"},
+      "no_frame": "도면 없음",
+      "folded": "{n}개 접힘",
+      "frame": "도면 열기",
+      "label": "사이트맵: {title}",
+      "count": "항목 {n}개 · {levels}단계",
+      "unfold": "모두 펼치기",
+      "fold": "두 단계까지 접기",
+      "notes": "설명",
+      "list": "사이트맵을 목록으로 보기",
+      "help": "이름을 누르면 용도와 도면 링크 · 이름 앞의 상자로 아래 항목을 접고 펼침 · ↑ ↓ ← → 로 이동"
+    },
+    "footer": {
+      "date": "문서 날짜 {date}.",
+      "fictional": "화면 안의 이름과 값은 지어낸 예시입니다.",
+      "static": "화면은 정지된 와이어프레임이며 동작하지 않습니다.",
+      "orientation": "세로 방향으로만 그렸습니다. {why}",
+      "fictional_items": "항목과 출처는 지어낸 예시입니다.",
+      "fictional_flow": "다이어그램과 그 출처는 지어낸 예시입니다."
+    },
+    "gestures": {"long-press": "길게 누르기", "swipe-left": "왼쪽으로 밀기", "swipe-right": "오른쪽으로 밀기", "swipe-up": "위로 밀기", "swipe-down": "아래로 밀기", "auto": "저절로 일어남"},
+    "transitions": {"modal": "이 화면 위에 열림", "back": "뒤로 돌아감", "none": "같은 화면에 머묾", "tab": "탭 전환", "replace": "이 화면을 대체하며 돌아갈 수 없음", "external": "앱 밖으로 나감"},
+    "facts": {
+      "title": "항목과 근거",
+      "basis": "근거",
+      "own": "자체 판단",
+      "what": "내용",
+      "own_items": "작성자가 정한 것",
+      "sources": "출처",
+      "no_sources": "이 항목에는 출처가 없습니다.",
+      "related": "관련 항목",
+      "structure": "항목의 묶음과 순서는 출처와 관계없이 작성자가 정했습니다.",
+      "search": "항목 찾기",
+      "in_treemap": "분류도에서 보기",
+      "in_catalog": "근거 목록에서 보기",
+      "none": "—"
+    },
+    "treemap": {
+      "folded": "{n}개 항목",
+      "label": "분류도: {title}",
+      "count": "항목 {n}개 · {levels}단계",
+      "found": "{m}개 중 {n}개 일치",
+      "empty": "맞는 항목이 없습니다.",
+      "fold": "모두 접기",
+      "unfold": "모두 펼치기",
+      "list": "분류도를 목록으로 보기",
+      "help": "항목을 누르면 내용과 근거 · 가지 뒤의 상자로 접고 펼침 · ↑ ↓ ← → 로 이동"
+    },
+    "catalog": {
+      "tabs": "묶음",
+      "item": "항목",
+      "all": "전체",
+      "count": "{n}행",
+      "found": "{m}행 중 {n}행",
+      "empty": "맞는 행이 없습니다.",
+      "open": "모두 펼치기",
+      "close": "모두 접기"
+    },
+    "flow": {
+      "kinds": {"decision": "결정", "store": "저장소", "external": "외부", "start": "시작", "end": "끝"},
+      "status": {"planned": "예정", "optional": "선택"},
+      "count": "다이어그램 {n}개 중 {i}번째 · 상자 {boxes}개 · 화살표 {arrows}개",
+      "label": "다이어그램: {title}",
+      "legend": "번호: 단계(아래 목록의 순서) · 회색 상자: 시작과 끝 · 점선: 제품 밖이거나 선택 · 예정 사항(상자나 화살표에 적음) · 열린 화살촉: 앞 단계로 돌아감",
+      "steps": "단계",
+      "step": "{n}단계",
+      "edges": "화살표 목록",
+      "title": "상자와 근거",
+      "open": "{label}: 내용과 근거",
+      "what": "여기서 일어나는 일",
+      "own": "작성자가 정한 것",
+      "no_sources": "이 내용을 뒷받침하는 출처는 없습니다. 작성자가 정한 내용입니다.",
+      "leads": "다음으로"
+    }
+  }
+}

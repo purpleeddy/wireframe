@@ -1,0 +1,28 @@
+{
+  "keep": [
+    {
+      "short": "a seat can be gone at confirm",
+      "screens": ["rooms"],
+      "full": "a seat counted as free can be taken before the reader confirms",
+      "zone": "rooms/list"
+    },
+    {
+      "short": "a free seat can be gone at confirm",
+      "screens": ["seats"],
+      "full": "a free seat can be gone when the reader confirms",
+      "zone": "seats/map"
+    },
+    {
+      "short": "or the seat is released",
+      "screens": ["book", "booked", "booking"],
+      "full": "a booking with no check-in by the end of its window is released and counted as missed",
+      "ref": "check_in"
+    }
+  ],
+  "forbid": ["TBD", "lorem ipsum"],
+  "one_word": [
+    {"word": "book", "not": ["reserve", "reservation"]},
+    {"word": "reader", "not": ["user", "patron"]},
+    {"word": "plan", "not": ["seat map"]}
+  ]
+}

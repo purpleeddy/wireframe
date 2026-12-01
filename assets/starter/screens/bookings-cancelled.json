@@ -1,0 +1,11 @@
+{
+  "id": "bookings-cancelled",
+  "title": "My bookings · booking cancelled",
+  "mode": "state",
+  "state_of": "bookings",
+  "purpose": "Show that the cancelled booking has left the list and no longer counts as active.",
+  "world": {"bookings.1.when": "past", "bookings.1.state": "Cancelled", "bookings.1.glyph": "na"},
+  "patch": [
+    {"before": "booking_table", "add": {"status": "{{bookings.1.id}} cancelled · {{bookings.1.room}}, seat {{bookings.1.seat}} is free again", "glyph": "done"}}
+  ]
+}

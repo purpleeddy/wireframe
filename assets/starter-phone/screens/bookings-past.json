@@ -1,0 +1,23 @@
+{
+  "id": "bookings-past",
+  "title": "Bookings · past",
+  "mode": "view",
+  "state_of": "bookings",
+  "purpose": "Show how earlier bookings ended: checked in, or missed and counted.",
+  "hide": {
+    "Past": "Past is the view shown.",
+    "Upcoming": null,
+    "Open booking": "A past booking has no page of its own.",
+    "Show Cancel": "A past booking cannot be cancelled."
+  },
+  "patch": [
+    {"set": "when", "props": {"selected": "Past", "links": ["Upcoming"]}},
+    {"zone": "list", "content": {"list": [
+      {"each": "bookings", "where": {"when": "past"}, "as": "b", "do": {
+        "lead": {"tile": "{{b.day}}", "caps": "{{b.dow}}"},
+        "t": "{{b.room}}",
+        "b": "Seat {{b.seat}} · {{b.time}}",
+        "trail": {"status": "{{b.state}}", "glyph": "{{b.glyph}}"}}}
+    ]}}
+  ]
+}

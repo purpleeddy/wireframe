@@ -4,9 +4,9 @@ Turn a product brief into annotated wireframes with Claude Code or Codex. Your t
 
 A flow map shows how screens connect and where a task branches. Select a control to see what the brief requires and what the designer chose.
 
-**[Try the booking demo](https://purpleeddy.github.io/wireframe/#screen/book)** · [Flow map](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first) · [Walkthrough](https://purpleeddy.github.io/wireframe/#walkthrough/seat-taken-first) · [Install](#install) · [Example prompts](#example-prompts)
+**[Try the booking demo](https://purpleeddy.github.io/wireframe/#overview)** · [Flow map](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first) · [Walkthrough](https://purpleeddy.github.io/wireframe/#walkthrough/seat-taken-first) · [Install](#install) · [Example prompts](#example-prompts)
 
-<a href="https://purpleeddy.github.io/wireframe/#screen/book"><picture><source media="(max-width: 600px)" srcset="docs/booking-hero-mobile.png"><img src="docs/booking-hero.png" alt="Three library app screens showing the seat map, the confirmation for seat 14, and the offer to book seat 15 instead."></picture></a>
+<a href="https://purpleeddy.github.io/wireframe/#overview"><picture><source media="(max-width: 600px)" srcset="docs/booking-hero-mobile.png"><img src="docs/booking-hero.png" alt="Three library app screens showing the seat map, the confirmation for seat 14, and the offer to book seat 15 instead."></picture></a>
 
 In the demo, the app offers seat 15 when someone else books seat 14 before you can confirm.
 
@@ -14,14 +14,7 @@ In the demo, the app offers seat 15 when someone else books seat 14 before you c
 
 ## Install
 
-Run the setup for your agent from the root of your project. The guide includes commands for macOS, Linux, and Windows PowerShell.
-
-**[Set up Claude Code](https://purpleeddy.github.io/wireframe/readme/?agent=claude-code#install)** · **[Set up Codex](https://purpleeddy.github.io/wireframe/readme/?agent=codex#install)**
-
-You’ll need Git, Node.js 22.20 or later, Python 3.9 or later, and your agent’s CLI. On Windows, use Git for Windows. Setup adds the skill to your project, installs its dependencies and Chromium, runs `doctor`, and starts your agent.
-
-<details>
-<summary>Just the skill registration command</summary>
+Run the command for your agent from the root of your project. If this is your first install, the [full setup](#first-time-setup) includes this step.
 
 **Claude Code**
 
@@ -35,9 +28,15 @@ npx skills add purpleeddy/wireframe -a claude-code -y
 npx skills add purpleeddy/wireframe -a codex -y
 ```
 
-In Windows PowerShell, use `npx.cmd` in place of `npx`. For installation paths, browser options, and troubleshooting, see the [setup reference](references/setup.md).
+In Windows PowerShell, use `npx.cmd` in place of `npx`.
 
-</details>
+### First-time setup
+
+The setup guide covers macOS, Linux, and Windows PowerShell. It registers the skill, installs its dependencies and Chromium, runs `doctor`, and starts your agent.
+
+**[Set up Claude Code](https://purpleeddy.github.io/wireframe/readme/?agent=claude-code#install)** · **[Set up Codex](https://purpleeddy.github.io/wireframe/readme/?agent=codex#install)**
+
+You’ll need Git, Node.js 22.20 or later, Python 3.9 or later, and your agent’s CLI. On Windows, use Git for Windows. For installation paths and troubleshooting, see the [setup reference](references/setup.md).
 
 ## Example prompts
 

@@ -12,7 +12,7 @@ It is not for slide decks, one-pagers, standalone diagrams or coloured mockups.
 /wireframe Draw the phone screens for booking a library seat: rooms, seat map, confirm, my bookings. Evidence: notes/booking-rules.md
 ```
 
-The agent checks its tools, proposes a brief (formats, canvas, the screens and states to draw, which evidence page backs what) and waits for your approval. It then writes the spec under `wireframes/<folder>/src/`, builds and looks at every frame until the build is clean, and publishes `wireframes/<folder>/<folder>.html` with a pair note `<folder>.md` that keeps the brief, the fact tables with their evidence lines, and what is left to review.
+(In Codex, `$wireframe` instead of `/wireframe`.) The agent checks its tools, proposes a brief (formats, canvas, the screens and states to draw, which evidence page backs what) and waits for your approval. It then writes the spec under `wireframes/<folder>/src/` from a starter project, builds and looks at every frame until the build is clean, and publishes `wireframes/<folder>/<folder>.html` with a pair note `<folder>.md` that keeps the brief, the fact tables with their evidence lines, and what is left to review.
 
 ## Requirements
 
@@ -27,9 +27,12 @@ npm install
 npx playwright-core install chromium     # unless you point the config at your own Chrome
 ```
 
-Put the folder where your agent finds skills. For Claude Code: `.claude/skills/wireframe/` in a project, or `~/.claude/skills/wireframe/` for all projects. The skill runs only when called by name (`/wireframe`).
+Put the folder where your agent finds skills:
 
-`agents/openai.yaml` is for Codex: it keeps the skill from being invoked implicitly there too.
+- Claude Code: `.claude/skills/wireframe/` in a project, or `~/.claude/skills/wireframe/` for all projects. Call it as `/wireframe`.
+- Codex: `.agents/skills/wireframe/` in a project, or `~/.agents/skills/wireframe/` for all projects (`~/.codex/skills/wireframe/` is read too). Call it as `$wireframe`.
+
+The skill runs only when called by name; `agents/openai.yaml` keeps Codex from invoking it implicitly too.
 
 ## Configure
 
@@ -77,7 +80,7 @@ Frames are measured with Pretendard 1.3.9, so the engine checks the two faces ag
 |---|---|
 | `SKILL.md` | The instructions the agent follows |
 | `references/` | Rules the agent reads when a step needs them: the spec, each format, text, provenance, verification, cloning, setup |
-| `scripts/wireframe.py` | The engine (Python, Pillow): `doctor`, `formats`, `init`, `build`, `png`, `measure`, `facts`, `publish`, `check`, `shot`, `capture`, `clone-check` |
+| `scripts/wireframe.py` | The engine (Python, Pillow): `doctor`, `formats`, `init`, `drop`, `build`, `png`, `measure`, `facts`, `publish`, `check`, `shot`, `capture`, `clone-check` |
 | `scripts/shot.mjs`, `scripts/capture.mjs`, `scripts/egress.mjs` | The browser pass, the page capture and its egress proxy (Node, Playwright) |
 | `assets/` | The page shell, styles, locales (`en`, `ko`), starter projects and fonts |
 | `evals/` | Behaviour evals on a fake project ([evals/README.md](evals/README.md)) |

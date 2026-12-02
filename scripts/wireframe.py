@@ -41,6 +41,7 @@ import wf_facts             # noqa: E402
 import wf_fonts             # noqa: E402
 import wf_publish           # noqa: E402
 import wf_spec              # noqa: E402
+from wf_checks import SLUG  # noqa: E402
 from wf_tokens import ASSETS, DEFAULT_PROFILE, PROFILES, SANS       # noqa: E402
 
 SHEET_WIDTH, SHEET_SCALE, SHEET_TOUCH, SHEET_GAP, SHEET_LABEL = 1848, 0.5, 0.75, 12, 28      # a touch frame is narrow: at half size its text is lost
@@ -241,6 +242,59 @@ def init(args, binding):
     return CLEAN
 
 
+def drop(args, binding):
+    """Move starter screens the brief does not use from src/screens/ to <work>/<folder>/dropped/.
+    Nothing is deleted or overwritten; places in src/ that still name a moved screen are listed,
+    and build reports each of them as an error until it is rewritten."""
+    folder = binding.project(args.project)
+    if not (folder / 'src' / 'screens').is_dir():
+        raise wf_binding.Refused(f'{folder} has no src/screens folder: create the project with init')
+    moving = {}
+    for sid in args.screens:        # every id is checked before anything moves
+        if not SLUG.match(sid):
+            raise wf_binding.Refused(f'{sid!r} is not a screen id')
+        path = binding.project(pathlib.Path(folder.name, 'src', 'screens', f'{sid}.json'))
+        if not path.is_file():
+            raise wf_binding.Refused(f'{path.relative_to(folder)} is not a file: nothing was moved')
+        moving[sid] = path
+    for sid, path in moving.items():
+        target, n = binding.work(folder, 'dropped', f'{sid}.json'), 1
+        while target.exists():      # an earlier drop of the same id is kept
+            n += 1
+            target = binding.work(folder, 'dropped', f'{sid}-{n}.json')
+        _write(target, path.read_bytes())
+        path.unlink()
+        print(f'dropped {path.relative_to(folder)} → {target}')
+    src = folder / 'src'
+    named = [(f'{spec.relative_to(src).as_posix()} {at}', sid) for spec in sorted(src.rglob('*.json')) if not spec.is_symlink()
+             for at, sid in _naming(_json(spec), set(moving))]
+    for where, sid in named:
+        print(f'named   {sid!r} at {where}')
+    print(f'drop {folder.name}: {_many(len(moving), "screen")} moved · {_many(len(named), "mention")} left in src/'
+          + (': rewrite or remove each before build' if named else ''))
+    return CLEAN
+
+
+def _many(count, noun):
+    return f'{count} {noun}' + ('' if count == 1 else 's')
+
+
+def _json(path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):       # a broken file is build's to report
+        return None
+
+
+def _naming(data, ids, at=''):
+    """(key path, id) of every string value in `data` that is one of `ids`."""
+    if isinstance(data, str):
+        return [(at, data)] if data in ids else []
+    items = data.items() if isinstance(data, dict) else enumerate(data) if isinstance(data, list) else ()
+    return [hit for key, value in items
+            for hit in _naming(value, ids, f'{at}[{key}]' if isinstance(key, int) else f'{at}.{key}' if at else key)]
+
+
 def measure(args, binding):
     wf_fonts.use(binding.fonts_dir)
     width = wf_fonts.width(args.text, args.size, args.bold, args.mono)
@@ -403,9 +457,11 @@ def check(args, binding):
 
 
 def _argv(command, places, binding, *extra):
-    """A configured command with its placeholders filled in (a placeholder is a whole argument), then the
-    configuration's browser flags and `extra` arguments added at the end."""
-    argv = [places.get(part, part) for part in command]
+    """A configured command with its placeholders filled in (a placeholder is a whole argument; `{skill}/`
+    may begin one and stands for the skill folder), then the configuration's browser flags and `extra`
+    arguments added at the end."""
+    argv = [str(SCRIPTS.parent) + part[len('{skill}'):] if part.startswith('{skill}/') else places.get(part, part)
+            for part in command]
     for flag in binding.browser_args:
         argv += ['--browser-arg', flag]
     return argv + list(extra)
@@ -541,6 +597,10 @@ def parser():
     s.add_argument('--canvas', default=DEFAULT_PROFILE, choices=sorted(PROFILES),
                    help=f'canvas profile of the project (default {DEFAULT_PROFILE}); a phone profile starts from the phone starter')
     s.set_defaults(run=init)
+    s = sub.add_parser('drop', help='move starter screens the brief does not use from src/screens/ to the work folder\'s dropped/')
+    s.add_argument('project')
+    s.add_argument('screens', nargs='+', help='screen ids')
+    s.set_defaults(run=drop)
     s = sub.add_parser('measure', help='measure a text the way the engine does')
     s.add_argument('text')
     s.add_argument('--size', type=float, required=True)

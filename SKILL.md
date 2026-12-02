@@ -79,8 +79,8 @@ The person approves or changes the brief and the formats; nothing is written bef
 ### 3. Project and pair note
 
 1. Write the pair note ('Pair note' below) with the brief in it. This creates the folder.
-2. `<wf> init "<folder>" --format <a,b> --canvas <profile>` writes `src/`. A touch profile starts from the phone starter; fact formats start from `init --format treemap,catalog`; `init` does not refuse an existing folder: it writes only the missing files and keeps any that exist (`kept`).
-3. Rewrite the starter's example into the approved subject. Read spec.md and the format file of each format first.
+2. `<wf> init "<folder>" --format <a,b> --canvas <profile>` writes `src/` from the starter of those formats (a touch profile: the phone starter). It does not refuse an existing folder: it writes only missing files and keeps the rest (`kept`).
+3. `<wf> drop "<folder>" <id> …` moves out the starter screens the brief does not name (spec.md section 1); rewrite every file left into the approved subject rather than writing `src/` from nothing. Read spec.md and the format file of each format first.
 
 ### 4. Write the spec
 
@@ -123,7 +123,7 @@ A public page or a screenshot the person wants redrawn becomes an ordinary draft
 
 ## Edit a draft
 
-Run `<wf> doctor`, edit the files in `<folder>/src/` and continue from step 5. A new state is a screen file with `state_of` and a patch (spec.md section 10), placed in the outline of each format in use. Keep the brief in the pair note current when the list to draw changes.
+Run `<wf> doctor`, edit the files in `<folder>/src/` (a screen that goes is moved out with `<wf> drop`) and continue from step 5. A new state is a screen file with `state_of` and a patch (spec.md section 10), placed in the outline of each format in use. Keep the brief in the pair note current when the list to draw changes.
 
 ## New edition
 
@@ -134,6 +134,7 @@ Run `<wf> doctor` and agree a new `<folder>` name with the person (step 1.2). Wr
 | What | Where | Written by |
 |---|---|---|
 | Spec files | `<output_root>/<folder>/src/` | `<wf> init`, then Write/Edit |
+| Screens moved out of `src/` | the work folder's `dropped/` | `<wf> drop` |
 | Pair note | `<output_root>/<folder>/<folder>.md` | Write/Edit |
 | Review copy | `<output_root>/<folder>/<folder>.html` | `<wf> publish --review` |
 | Build report, frames, PNGs, preview, browser results, a clone's capture | the work folder | `<wf> build`, `png`, `publish`, `shot`, `capture` |
@@ -150,11 +151,11 @@ Each line is also something the skill never does around the stop.
 - The engine refuses a path (exit 2) or fails (exit 4): report the line, because another path or tool would skip the guard that refused it. `shot` with no browser command is handled in step 7.
 - A secret or personal data appears in a source or an input, because copying it anywhere spreads it.
 - A command is refused by the sandbox, a guard or a permission prompt: give the person the line, because the refusal is the person's rule.
-- A change would need colour, shadows, gradients, icon fonts or a new design language (the grey keeps review on structure); editing a final document, a published HTML file, an input or this skill's own files (each has its owner: the person, the engine, whoever made the input, the installer); or deleting, moving or renaming a file or a git write command (the person's).
+- A change would need colour, shadows, gradients, icon fonts or a new design language (the grey keeps review on structure); editing a final document, a published HTML file, an input or this skill's own files (each has its owner: the person, the engine, whoever made the input, the installer); or deleting, moving or renaming a file (beyond `<wf> drop`) or a git write command (the person's).
 
 ## Report
 
-In the person's language, in this order: the folder and its files with sizes; the evidence pages; the inputs and how each was used; the formats used and which are experimental; the canvas and the verify numbers looked up again; then the items of verification.md 'Reporting'; the `check --html` result; the work folder path, which the person may delete.
+In the person's language, in this order: the folder and its files with sizes; the evidence pages; the inputs and how each was used; the formats used and which are experimental; the canvas and the verify numbers looked up again; then the items of verification.md 'Reporting'; the `check --html` result; the work folder path, which the person may delete, except a `dropped/` that holds a screen not fresh from the starter (spec.md section 1), named here and in `## Review`.
 
 ## References
 

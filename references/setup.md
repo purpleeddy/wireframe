@@ -24,7 +24,14 @@ npm install
 npx playwright-core install chromium     # only when no Chrome is named with --chrome
 ```
 
-The folder goes where the agent finds skills, for Claude Code `.claude/skills/wireframe/` in a project or `~/.claude/skills/wireframe/` for every project. The folder name is the skill's name.
+The folder goes where the agent finds skills. The folder name is the skill's name.
+
+| Agent | In a project | For every project | Called as |
+|---|---|---|---|
+| Claude Code | `.claude/skills/wireframe/` | `~/.claude/skills/wireframe/` | `/wireframe` |
+| Codex | `.agents/skills/wireframe/` | `~/.agents/skills/wireframe/` (`~/.codex/skills/wireframe/` is read too) | `$wireframe` |
+
+The skill runs only when called by name: `disable-model-invocation` in SKILL.md, and `agents/openai.yaml` for Codex.
 
 ## 2. Configuration
 
@@ -46,9 +53,9 @@ Every key is optional.
 | Key | Default | Meaning |
 |---|---|---|
 | `output_root` | `./wireframes` | One folder per document: `src/`, the pair note, the review copy |
-| `work_root` | `./.wireframe-work` | Builds, PNGs, previews, browser results and captures; safe to delete |
+| `work_root` | `./.wireframe-work` | Builds, PNGs, previews, browser results and captures; safe to delete, except `<folder>/dropped/`: screens moved out by `drop` (spec.md section 1) stay until the document is final or the person has looked at them |
 | `fonts_dir` | `<skill>/assets/fonts` | The two pinned faces (section 6) |
-| `commands` | `shot` and `capture` below | Name → list of arguments, run without a shell. A placeholder (`{script}`, `{html}`, `{out}`, `{url}`, `{widths}`, `{hash}`; for `subset`, `{font}`, `{text}`, `{out}`) is filled in only when it is a whole argument |
+| `commands` | `shot` and `capture` below | Name → list of arguments, run without a shell. A placeholder (`{script}`, `{html}`, `{out}`, `{url}`, `{widths}`, `{hash}`; for `subset`, `{font}`, `{text}`, `{out}`) is filled in only when it is a whole argument; an argument that begins with `{skill}/` begins at the skill folder |
 | `deny_names` | none | A regular expression; a project or path part it matches is refused. Names starting with `.` or `_` are always refused |
 | `leak_patterns` | `[]` | Extra patterns `publish` and `check --html` treat as leaks, each a regular expression or `{"name": "home_path", "pattern": "/(?:Users\|home)/[\\w.-]+/"}`; the name shows in the report (`leak home_path: 1`). The built-in checks (secrets, fetching references, `file:` URLs, content outside the expected tags, frame hashes) always run |
 | `browser_args` | `[]` | Extra Chrome flags for `shot` and `capture`, each starting with `--` |

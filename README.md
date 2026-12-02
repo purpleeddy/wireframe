@@ -1,92 +1,178 @@
-# wireframe
+# Wireframe
 
-An agent skill that draws monochrome wireframe review documents as single offline HTML files. Every fact in a document is traced to a page of your evidence store, and every frame is measured by the engine before anyone looks at it: text that overflows, controls that overlap, touch targets that are too small and links that lead nowhere fail the build.
+**Turn a product brief into wireframes your team can click through.**
 
-Formats: desktop or phone screen sets (`screens`), one screen beside its reasons (`board`), a task step by step (`walkthrough`), a task as a map of arrows (`wireflow`), a site map (`sitemap`), a classification tree (`treemap`) and its tables (`catalog`), and box-and-arrow processes (`flow`). A public web page or a screenshot can be cloned into an editable grey draft. All formats are still experimental.
+A skill for Claude Code and Codex. Follow the screen flow, explore edge cases, and see why a control is there. Share the review as one offline HTML file.
 
-It is not for slide decks, one-pagers, standalone diagrams or coloured mockups.
+**[Try the booking demo](https://purpleeddy.github.io/wireframe/#screen/book)** · [Install for Claude Code](#install-for-claude-code) · [Install for Codex](#install-for-codex)
 
-## Example
+<a href="https://purpleeddy.github.io/wireframe/#screen/book"><picture><source media="(max-width: 600px)" srcset="docs/booking-hero-mobile.png"><img src="docs/booking-hero.png" alt="Grey phone wireframes of a library seat booking. The reader picks seat 14 on the seat plan and sees it held in a Confirm your seat sheet. If another reader books seat 14 first, a dialog says it is no longer free and offers to hold seat 15."></picture></a>
+
+*Seat 14 is picked and held in a confirm sheet. If another reader books it first, the app [offers seat 15](https://purpleeddy.github.io/wireframe/#screen/seat-gone). The brief calls for a confirmation step. The bottom sheet is a design choice. Sources: [sample brief](docs/service-brief.md) · [review notes](docs/review-notes.md)*
+
+## What you get
+
+- **One offline HTML file.** Readers follow the screens in order, step into edge cases such as a seat taken first, and open the note behind each control.
+- **Reasons beside the design.** The file shows which source a screen rests on, what that source says, and why a control looks the way it does. Sources are the pages you name, such as a requirements brief or notes from a site visit. Anything no source covers is marked as a design choice.
+- **A pair note for you.** A Markdown file next to the HTML keeps the approved brief, each fact with its source path and lines, and what is still open for review.
+- **Measured frames.** The engine measures every frame and reports text that overflows, controls that overlap and touch targets that are too small. Links are checked in a browser pass when a browser is set up, or listed for you to click through by hand.
+
+## Install for Claude Code
+
+**From your project terminal** (macOS or Linux, at the root of your project). Add the skill, then answer the installer's questions:
+
+```sh
+npx skills add purpleeddy/wireframe --skill wireframe -a claude-code
+```
+
+Then run the first-time setup. It is required once per project:
+
+```sh
+WF_SKILL_DIR=.claude/skills/wireframe
+
+# Python 3.9 or later, in a project environment (an existing .venv is kept)
+test -d .venv || python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r "$WF_SKILL_DIR/requirements.txt"
+
+# Browser check (Node 20 or later)
+(cd "$WF_SKILL_DIR" && npm install && npx playwright-core install chromium)
+
+# Output folders, then the check
+mkdir -p wireframes .wireframe-work
+python3 -B "$WF_SKILL_DIR/scripts/wireframe.py" doctor
+
+# Sample brief for your first try (an existing file is kept)
+cp -n "$WF_SKILL_DIR/evals/fixture/project/evidence/notes/service-brief.md" ./service-brief.md
+
+# Start Claude Code from this same shell, so it uses the same Python
+claude
+```
+
+`doctor` prints a `fix:` line for anything missing. Next time, start with `. .venv/bin/activate && claude`.
+
+**In Claude Code:**
 
 ```text
-/wireframe Draw the phone screens for booking a library seat: rooms, seat map, confirm, my bookings. Evidence: notes/booking-rules.md
+/wireframe Phone screens for booking a library seat: choose a room, pick a seat, confirm it, and what the reader sees if someone else books the seat first. Evidence: service-brief.md
 ```
 
-(In Codex, `$wireframe` instead of `/wireframe`.) The agent checks its tools, proposes a brief (formats, canvas, the screens and states to draw, which evidence page backs what) and waits for your approval. It then writes the spec under `wireframes/<folder>/src/` from a starter project, builds and looks at every frame until the build is clean, and publishes `wireframes/<folder>/<folder>.html` with a pair note `<folder>.md` that keeps the brief, the fact tables with their evidence lines, and what is left to review.
+## Install for Codex
 
-## Requirements
-
-- Python 3.9 or later with Pillow 10.1 or later.
-- Node 18 or later and `playwright-core` (installed below) for the browser pass and for cloning a page. To work without them, set `"commands": {}` in the configuration: documents still build, the agent hands you a short list to check in a browser instead, and a page can be cloned only from a screenshot.
-
-## Install
+**From your project terminal** (macOS or Linux, at the root of your project). Add the skill, then answer the installer's questions:
 
 ```sh
-pip install -r requirements.txt
-npm install
-npx playwright-core install chromium     # unless you point the config at your own Chrome
+npx skills add purpleeddy/wireframe --skill wireframe -a codex
 ```
 
-Put the folder where your agent finds skills:
-
-- Claude Code: `.claude/skills/wireframe/` in a project, or `~/.claude/skills/wireframe/` for all projects. Call it as `/wireframe`.
-- Codex: `.agents/skills/wireframe/` in a project, or `~/.agents/skills/wireframe/` for all projects (`~/.codex/skills/wireframe/` is read too). Call it as `$wireframe`.
-
-The skill runs only when called by name; `agents/openai.yaml` keeps Codex from invoking it implicitly too.
-
-## Configure
-
-Settings are looked up in this order, the first one found wins:
-
-1. the JSON file named by the `WF_BINDING` environment variable;
-2. `local/wireframe.json` in the skill folder;
-3. `wireframe.json` in the current directory;
-4. built-in defaults: documents in `./wireframes`, builds in `./.wireframe-work`.
-
-Every key is optional; an unknown key is refused. The keys (`output_root`, `work_root`, `fonts_dir`, `commands`, `deny_names`, `leak_patterns`, `browser_args`, `capture_locale`, `require_proxy`, `evidence_label`) are described in [references/setup.md](references/setup.md).
-
-`local/` is for one installation's own rules and is ignored by git: `local/wireframe.json` for values, and `local/adapter.md` for instructions the agent reads before it starts (for example where your evidence lives or what language to talk in).
-
-## Doctor
+Then run the first-time setup. It is required once per project:
 
 ```sh
-python3 -B <skill>/scripts/wireframe.py doctor
+WF_SKILL_DIR=.agents/skills/wireframe
+
+# Python 3.9 or later, in a project environment (an existing .venv is kept)
+test -d .venv || python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r "$WF_SKILL_DIR/requirements.txt"
+
+# Browser check (Node 20 or later)
+(cd "$WF_SKILL_DIR" && npm install && npx playwright-core install chromium)
+
+# Output folders, then the check
+mkdir -p wireframes .wireframe-work
+python3 -B "$WF_SKILL_DIR/scripts/wireframe.py" doctor
+
+# Sample brief for your first try (an existing file is kept)
+cp -n "$WF_SKILL_DIR/evals/fixture/project/evidence/notes/service-brief.md" ./service-brief.md
+
+# Start Codex from this same shell, so it uses the same Python
+codex
 ```
 
-checks the configuration, Pillow, the fonts, the output and work folders, and each browser command (Node, `playwright-core`, the browser). Each failure prints a `fix:` line. The agent runs it first and stops when it fails.
+`doctor` prints a `fix:` line for anything missing. Next time, start with `. .venv/bin/activate && codex`.
 
-### Inside an agent sandbox
+**In Codex:**
 
-Chrome's own sandbox often cannot start inside an agent's sandbox. If `shot` or `capture` fails to launch the browser there, add
-
-```json
-"browser_args": ["--single-process", "--no-sandbox"]
+```text
+$wireframe Phone screens for booking a library seat: choose a room, pick a seat, confirm it, and what the reader sees if someone else books the seat first. Evidence: service-brief.md
 ```
 
-to the configuration. Do this only where the agent sandbox already confines the process.
+The skill runs only when you call it by name: `/wireframe` in Claude Code, `$wireframe` in Codex.
 
-## Network
+## Your first wireframe
 
-- Building, checking and publishing never touch the network. The browser pass opens the published file offline, and the file's own content policy allows no fetch.
-- `capture` (cloning a page) is the only command that goes online, and only for an address you agreed to open. Local, private-network and link-local addresses are refused, as are names that resolve to them. Every connection of its browser goes through an egress proxy inside the command, which resolves each name once per run and refuses a non-public answer. Without an upstream proxy it connects to the address it checked; with `HTTPS_PROXY` or `HTTP_PROXY` set it tunnels to the host name through that proxy, whose allow list then decides. `ALL_PROXY` is not read. Set `require_proxy` to make the proxy compulsory.
+The [sample brief](docs/service-brief.md) describes an imagined library's seat-booking service. It asks for an explicit confirmation step and leaves the form of that step open.
 
-## Fonts
+1. **The agent proposes a brief and waits.** It lists the formats, the canvas, the screens and states it will draw (here the confirm step, and the branch where another reader books the seat first), and which source line backs what. Change anything, then approve.
+2. **It builds and checks.** The engine measures every frame. The agent fixes what fails and looks at each screen.
+3. **You get two files** in `wireframes/<folder>/`:
+   - `<folder>.html`, the document to share
+   - `<folder>.md`, the pair note with the brief, the facts with their source lines, and what is left to review
 
-Frames are measured with Pretendard 1.3.9, so the engine checks the two faces against pinned hashes. They ship unmodified in `assets/fonts/` under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). "Pretendard" is a Reserved Font Name: a modified or subset face may not be distributed under that name.
+The map below comes from the demo. Each arrow leads from a control to the screen it opens: confirming too late, holding seat 15 instead, then the booking.
 
-## Layout
+[![Map of the seat-taken branch in the demo. From the Confirm your seat sheet for seat 14, an arrow labelled Confirm too late leads to a dialog saying seat 14 is no longer free. Hold seat 15 leads to a new confirm sheet for seat 15, and Confirm booking leads to the booked screen for seat 15.](docs/booking-flow.png)](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first)
 
-| Path | What |
+To change a draft later, name its folder and the change: `/wireframe <folder> move the free-seat count under the room name`.
+
+## Formats
+
+| When you want to review | Format |
 |---|---|
-| `SKILL.md` | The instructions the agent follows |
-| `references/` | Rules the agent reads when a step needs them: the spec, each format, text, provenance, verification, cloning, setup |
-| `scripts/wireframe.py` | The engine (Python, Pillow): `doctor`, `formats`, `init`, `drop`, `build`, `png`, `measure`, `facts`, `publish`, `check`, `shot`, `capture`, `clone-check` |
-| `scripts/shot.mjs`, `scripts/capture.mjs`, `scripts/egress.mjs` | The browser pass, the page capture and its egress proxy (Node, Playwright) |
-| `assets/` | The page shell, styles, locales (`en`, `ko`), starter projects and fonts |
-| `evals/` | Behaviour evals on a fake project ([evals/README.md](evals/README.md)) |
-| `agents/openai.yaml` | Codex settings |
-| `local/` | Your installation's config and adapter (not in git) |
+| The screens of a product, in use order | `screens` |
+| One screen at full size, beside the reason for each zone | `board` |
+| One task, step by step through its screens | `walkthrough` |
+| One task as a map of arrows from each control to the screen it opens | `wireflow` |
+| Every page, tab, sheet, dialog and state as one tree | `sitemap` |
+| A classification as a tree, each leaf with its basis | `treemap` |
+| The same items as tables with filters | `catalog` |
+| A process as lanes, boxes and arrows | `flow` |
+
+All eight formats are experimental. A public web page or a screenshot can also become a new grey draft you can edit. Give the agent the URL or the image.
+
+## More setup
+
+<details>
+<summary>Requirements</summary>
+
+- Python 3.9 or later, with Pillow 10.1 or later.
+- Node 22.20 or later to run the `skills` installer (version 1.10.0).
+- Node 20 or later for the browser check and page capture (Playwright 1.63.0).
+- A macOS or Linux shell for the commands above.
+
+</details>
+
+<details>
+<summary>Install for every project, or without <code>npx skills</code></summary>
+
+Add `-g` to the `npx skills add` line to install into `~/.claude/skills/wireframe` (Claude Code) or `~/.agents/skills/wireframe` (Codex). Then set `WF_SKILL_DIR` to that path in the setup lines.
+
+Without the installer, clone the repository into the folder your agent reads:
+
+```sh
+git clone https://github.com/purpleeddy/wireframe.git .claude/skills/wireframe   # Codex: .agents/skills/wireframe
+```
+
+The setup lines stay the same. See [references/setup.md](references/setup.md).
+
+</details>
+
+<details>
+<summary>Use your own Chrome, or skip the browser</summary>
+
+`npx playwright-core install chromium` downloads Playwright's Chromium into your user cache. To run an installed Chrome instead, or to work without a browser, set `commands` in the configuration as described in [references/setup.md](references/setup.md#4-browser-commands). Without a browser, documents still build and the agent hands you a short list to check by hand.
+
+</details>
+
+<details>
+<summary>Configuration, network and agent sandboxes</summary>
+
+- Settings are optional. They are read from the file named by `WF_BINDING`, then `<skill>/local/wireframe.json`, then `./wireframe.json`. Without one, documents go to `./wireframes` and builds to `./.wireframe-work`. Keys: [references/setup.md](references/setup.md#3-keys).
+- Building, checking and publishing never use the network. Only cloning a public page goes online, to an address you agreed to open. Local and private-network addresses are refused. Details: [references/setup.md](references/setup.md#5-network).
+- If the browser fails to start inside an agent's sandbox, add `"browser_args": ["--single-process", "--no-sandbox"]` to the configuration. Do this only where that sandbox already confines the process.
+
+</details>
 
 ## Licence
 
-MIT ([LICENSE](LICENSE)). The fonts keep their own licence (`assets/fonts/OFL.txt`).
+Code: MIT ([LICENSE](LICENSE)). Fonts: Pretendard 1.3.9 under the SIL Open Font License 1.1 ([assets/fonts/OFL.txt](assets/fonts/OFL.txt)).

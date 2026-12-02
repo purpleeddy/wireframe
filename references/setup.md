@@ -14,15 +14,11 @@ How the skill is installed and configured. Read when `doctor` fails, when a comm
 
 ## 1. Install
 
-Requirements: Python 3.9 or later with Pillow 10.1 or later; Node 18 or later with `playwright-core` for the browser pass and the capture.
+Requirements:
 
-From the skill folder:
-
-```sh
-pip install -r requirements.txt
-npm install
-npx playwright-core install chromium     # only when no Chrome is named with --chrome
-```
+- Python 3.9 or later with Pillow 10.1 or later.
+- Node 20 or later with `playwright-core` 1.63.0 for the browser pass and the capture.
+- Node 22.20 or later only to run the `skills` installer (1.10.0) below.
 
 The folder goes where the agent finds skills. The folder name is the skill's name.
 
@@ -32,6 +28,38 @@ The folder goes where the agent finds skills. The folder name is the skill's nam
 | Codex | `.agents/skills/wireframe/` | `~/.agents/skills/wireframe/` (`~/.codex/skills/wireframe/` is read too) | `$wireframe` |
 
 The skill runs only when called by name: `disable-model-invocation` in SKILL.md, and `agents/openai.yaml` for Codex.
+
+### Add the skill
+
+From the project's top folder, with the installer. It asks before it writes.
+
+```sh
+npx skills add purpleeddy/wireframe --skill wireframe -a claude-code   # Codex: -a codex
+```
+
+Add `-g` to install for every project. Without the installer, clone the repository into the folder of the table above:
+
+```sh
+git clone https://github.com/purpleeddy/wireframe.git .claude/skills/wireframe   # Codex: .agents/skills/wireframe
+```
+
+### First-time setup
+
+Required once per project, from the project's top folder (macOS or Linux). Set `WF_SKILL_DIR` to the folder the skill went to.
+
+```sh
+WF_SKILL_DIR=.claude/skills/wireframe          # Codex: .agents/skills/wireframe
+test -d .venv || python3 -m venv .venv         # an existing .venv is kept
+. .venv/bin/activate
+python3 -m pip install -r "$WF_SKILL_DIR/requirements.txt"
+(cd "$WF_SKILL_DIR" && npm install && npx playwright-core install chromium)
+mkdir -p wireframes .wireframe-work
+python3 -B "$WF_SKILL_DIR/scripts/wireframe.py" doctor
+```
+
+- The engine runs with the `python3` the agent finds. Start the agent from the shell where the environment is active (`. .venv/bin/activate && claude`, or `&& codex`). A system-wide Python with Pillow 10.1 or later works too.
+- `npm install` puts `playwright-core` in the skill folder, where the browser commands load it. `npx playwright-core install chromium` downloads Playwright's Chromium into the user's cache. Skip it when the config names an installed Chrome with `--chrome` (section 4), or when the browser commands are left unbound.
+- `wireframes/` and `.wireframe-work/` are the default roots (section 2). `doctor` fails until both exist.
 
 ## 2. Configuration
 
@@ -106,4 +134,4 @@ Frames are measured with Pretendard 1.3.9 (Regular and Bold), and a width measur
 
 ## 7. Doctor
 
-`python3 -B <skill>/scripts/wireframe.py doctor` prints one line per check: the configuration in force, Pillow, the fonts, the two roots, and for each browser command its program, script, Node, `playwright-core` and browser. Each failure is followed by a `fix:` line. Exit 0 means everything a run needs is in place; any failure makes it exit 4. A command left unbound (`"commands": {}`) is not checked and is not a failure.
+`python3 -B <skill>/scripts/wireframe.py doctor`, run from the project's top folder with the same Python the agent uses, prints one line per check: the configuration in force, Pillow, the fonts, the two roots, and for each browser command its program, script, Node, `playwright-core` and browser. Each failure is followed by a `fix:` line. Exit 0 means everything a run needs is in place; any failure makes it exit 4. A command left unbound (`"commands": {}`) is not checked and is not a failure.

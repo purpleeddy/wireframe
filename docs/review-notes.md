@@ -7,7 +7,7 @@ This is a phone wireframe for an imagined library app. It covers one task: pick 
 - **Overview**: Rooms, Seat plan, Confirm your seat (`#screen/book`), Seat taken first (`#screen/seat-gone`), the retry sheet for seat 15, Booked, and Bookings.
 - **Flow maps**: the full path with the conflict lane, plus one line from the lost seat to a booked one ([booking-flow.png](booking-flow.png)).
 - **Walkthrough**: "Book a seat" and "Seat taken first", step by step.
-- **[booking-hero.png](booking-hero.png)**: crops of three real frames (the seat plan, the confirmation sheet and the conflict dialog) on a plain board. The board is drawn around the frames. Nothing inside them was redrawn.
+- **[booking-hero.png](booking-hero.png)**: crops of three real frames (the seat plan, the confirmation sheet and the conflict dialog) on a plain board. The board is drawn around the frames. Nothing inside them was redrawn. The phone version, [booking-hero-mobile.png](booking-hero-mobile.png), shows the confirmation sheet and the seat-taken dialog at a larger size, and a dashed line marks where part of the sheet is left out.
 
 ## What the evidence says
 
@@ -46,4 +46,4 @@ All evidence is the public eval fixture: a made-up library, written for testing.
 
 ## How it was checked
 
-`doctor` passed, and `build` finished with 0 errors. One warning remains: the Bookings tab root is not on the task map, by choice. `publish` and `check --html` reported 0 leaks and 0 errors. A headless Chrome pass at 860 and 1440 px over the overview, `#screen/book`, `#screen/seat-gone`, the flow maps and the walkthrough found no console errors, no sideways overflow and no broken links. No font is embedded in the file, so a reader without Pretendard sees their own font, fitted to the measured widths.
+`doctor` passed, and `build` finished with 0 errors. One warning remains: the Bookings tab root is not on the task map, by choice. `publish` and `check --html` reported 0 leaks and 0 errors. A headless Chrome pass found no console errors, no sideways overflow and no broken links. It covered the overview, `#screen/book`, `#screen/seat-gone` and the flow maps at 860 and 1440 px (`#screen/book` also at 1280 px), and the "Seat taken first" walkthrough at 1440 px only. No font is embedded in the file, so a reader without Pretendard sees their own font, fitted to the measured widths.

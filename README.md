@@ -1,92 +1,88 @@
-# wireframe
+# Wireframe
 
-An agent skill that draws monochrome wireframe review documents as single offline HTML files. Every fact in a document is traced to a page of your evidence store, and every frame is measured by the engine before anyone looks at it: text that overflows, controls that overlap, touch targets that are too small and links that lead nowhere fail the build.
+Turn a product brief into annotated wireframes with Claude Code or Codex. Your team can review them offline in a single HTML file.
 
-Formats: desktop or phone screen sets (`screens`), one screen beside its reasons (`board`), a task step by step (`walkthrough`), a task as a map of arrows (`wireflow`), a site map (`sitemap`), a classification tree (`treemap`) and its tables (`catalog`), and box-and-arrow processes (`flow`). A public web page or a screenshot can be cloned into an editable grey draft. All formats are still experimental.
+A flow map shows how screens connect and where a task branches. Select a control to see what the brief requires and what the designer chose.
 
-It is not for slide decks, one-pagers, standalone diagrams or coloured mockups.
+**[Try the booking demo](https://purpleeddy.github.io/wireframe/#screen/book)** · [Flow map](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first) · [Walkthrough](https://purpleeddy.github.io/wireframe/#walkthrough/seat-taken-first) · [Install](#install) · [Example prompts](#example-prompts)
 
-## Example
+<a href="https://purpleeddy.github.io/wireframe/#screen/book"><picture><source media="(max-width: 600px)" srcset="docs/booking-hero-mobile.png"><img src="docs/booking-hero.png" alt="Three library app screens showing the seat map, the confirmation for seat 14, and the offer to book seat 15 instead."></picture></a>
 
-```text
-/wireframe Draw the phone screens for booking a library seat: rooms, seat map, confirm, my bookings. Evidence: notes/booking-rules.md
-```
+In the demo, the app offers seat 15 when someone else books seat 14 before you can confirm.
 
-(In Codex, `$wireframe` instead of `/wireframe`.) The agent checks its tools, proposes a brief (formats, canvas, the screens and states to draw, which evidence page backs what) and waits for your approval. It then writes the spec under `wireframes/<folder>/src/` from a starter project, builds and looks at every frame until the build is clean, and publishes `wireframes/<folder>/<folder>.html` with a pair note `<folder>.md` that keeps the brief, the fact tables with their evidence lines, and what is left to review.
-
-## Requirements
-
-- Python 3.9 or later with Pillow 10.1 or later.
-- Node 18 or later and `playwright-core` (installed below) for the browser pass and for cloning a page. To work without them, set `"commands": {}` in the configuration: documents still build, the agent hands you a short list to check in a browser instead, and a page can be cloned only from a screenshot.
+[Sample brief](docs/service-brief.md) · [Design notes](docs/review-notes.md)
 
 ## Install
 
-```sh
-pip install -r requirements.txt
-npm install
-npx playwright-core install chromium     # unless you point the config at your own Chrome
-```
+Run the setup for your agent from the root of your project. The guide includes commands for macOS, Linux, and Windows PowerShell.
 
-Put the folder where your agent finds skills:
+**[Set up Claude Code](https://purpleeddy.github.io/wireframe/readme/?agent=claude-code#install)** · **[Set up Codex](https://purpleeddy.github.io/wireframe/readme/?agent=codex#install)**
 
-- Claude Code: `.claude/skills/wireframe/` in a project, or `~/.claude/skills/wireframe/` for all projects. Call it as `/wireframe`.
-- Codex: `.agents/skills/wireframe/` in a project, or `~/.agents/skills/wireframe/` for all projects (`~/.codex/skills/wireframe/` is read too). Call it as `$wireframe`.
+You’ll need Git, Node.js 22.20 or later, Python 3.9 or later, and your agent’s CLI. On Windows, use Git for Windows. Setup adds the skill to your project, installs its dependencies and Chromium, runs `doctor`, and starts your agent.
 
-The skill runs only when called by name; `agents/openai.yaml` keeps Codex from invoking it implicitly too.
+<details>
+<summary>Just the skill registration command</summary>
 
-## Configure
-
-Settings are looked up in this order, the first one found wins:
-
-1. the JSON file named by the `WF_BINDING` environment variable;
-2. `local/wireframe.json` in the skill folder;
-3. `wireframe.json` in the current directory;
-4. built-in defaults: documents in `./wireframes`, builds in `./.wireframe-work`.
-
-Every key is optional; an unknown key is refused. The keys (`output_root`, `work_root`, `fonts_dir`, `commands`, `deny_names`, `leak_patterns`, `browser_args`, `capture_locale`, `require_proxy`, `evidence_label`) are described in [references/setup.md](references/setup.md).
-
-`local/` is for one installation's own rules and is ignored by git: `local/wireframe.json` for values, and `local/adapter.md` for instructions the agent reads before it starts (for example where your evidence lives or what language to talk in).
-
-## Doctor
+**Claude Code**
 
 ```sh
-python3 -B <skill>/scripts/wireframe.py doctor
+npx skills add purpleeddy/wireframe -a claude-code -y
 ```
 
-checks the configuration, Pillow, the fonts, the output and work folders, and each browser command (Node, `playwright-core`, the browser). Each failure prints a `fix:` line. The agent runs it first and stops when it fails.
+**Codex**
 
-### Inside an agent sandbox
-
-Chrome's own sandbox often cannot start inside an agent's sandbox. If `shot` or `capture` fails to launch the browser there, add
-
-```json
-"browser_args": ["--single-process", "--no-sandbox"]
+```sh
+npx skills add purpleeddy/wireframe -a codex -y
 ```
 
-to the configuration. Do this only where the agent sandbox already confines the process.
+In Windows PowerShell, use `npx.cmd` in place of `npx`. For installation paths, browser options, and troubleshooting, see the [setup reference](references/setup.md).
 
-## Network
+</details>
 
-- Building, checking and publishing never touch the network. The browser pass opens the published file offline, and the file's own content policy allows no fetch.
-- `capture` (cloning a page) is the only command that goes online, and only for an address you agreed to open. Local, private-network and link-local addresses are refused, as are names that resolve to them. Every connection of its browser goes through an egress proxy inside the command, which resolves each name once per run and refuses a non-public answer. Without an upstream proxy it connects to the address it checked; with `HTTPS_PROXY` or `HTTP_PROXY` set it tunnels to the host name through that proxy, whose allow list then decides. `ALL_PROXY` is not read. Set `require_proxy` to make the proxy compulsory.
+## Example prompts
 
-## Fonts
+The examples use `/wireframe` in Claude Code. In Codex, start with `$wireframe`. You can also [copy each prompt for your agent](https://purpleeddy.github.io/wireframe/readme/#examples).
 
-Frames are measured with Pretendard 1.3.9, so the engine checks the two faces against pinned hashes. They ship unmodified in `assets/fonts/` under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). "Pretendard" is a Reserved Font Name: a modified or subset face may not be distributed under that name.
+### Start from an idea
 
-## Layout
+```text
+/wireframe Sketch a library app that lets me find and book an available seat. If someone books my seat before I confirm, let me choose another one.
+```
 
-| Path | What |
-|---|---|
-| `SKILL.md` | The instructions the agent follows |
-| `references/` | Rules the agent reads when a step needs them: the spec, each format, text, provenance, verification, cloning, setup |
-| `scripts/wireframe.py` | The engine (Python, Pillow): `doctor`, `formats`, `init`, `drop`, `build`, `png`, `measure`, `facts`, `publish`, `check`, `shot`, `capture`, `clone-check` |
-| `scripts/shot.mjs`, `scripts/capture.mjs`, `scripts/egress.mjs` | The browser pass, the page capture and its egress proxy (Node, Playwright) |
-| `assets/` | The page shell, styles, locales (`en`, `ko`), starter projects and fonts |
-| `evals/` | Behaviour evals on a fake project ([evals/README.md](evals/README.md)) |
-| `agents/openai.yaml` | Codex settings |
-| `local/` | Your installation's config and adapter (not in git) |
+### Work from a product brief
 
-## Licence
+```text
+/wireframe Read service-brief.md and sketch the steps from choosing a seat to confirming the booking. Flag any design choices you make that the brief leaves open.
+```
 
-MIT ([LICENSE](LICENSE)). The fonts keep their own licence (`assets/fonts/OFL.txt`).
+Save the [sample brief](https://purpleeddy.github.io/wireframe/readme/?view=brief) in your project folder, or replace the filename with the path to your own brief.
+
+### Redraw a public web page
+
+```text
+/wireframe Open the bookstore below and redraw its homepage as a wireframe. Keep the category list and book grid in their original positions.
+https://books.toscrape.com/
+```
+
+Your agent proposes the screens and states, then waits for your approval before drawing them.
+
+## Share and revise
+
+Send your team the finished HTML file, such as `designed_wireframe.html`. It opens directly in a browser.
+
+The design notes (`.md`) sit alongside the HTML file. They record the sources and any questions still open for review.
+
+To revise a draft, describe the change to Wireframe in the same project. It updates the screen definitions in `src/` and rebuilds the HTML.
+
+[![Four connected screens showing the path from losing seat 14 to a confirmed booking for seat 15.](docs/booking-flow.png)](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first)
+
+[Flow map](https://purpleeddy.github.io/wireframe/#wireflow/seat-taken-first) · See all four screens from the moment seat 14 becomes unavailable to the booking confirmation for seat 15.
+
+[Walkthrough](https://purpleeddy.github.io/wireframe/#walkthrough/seat-taken-first) · Follow the same booking one screen at a time.
+
+The skill also supports site maps, classification trees, filtered tables, and process diagrams. All eight formats are experimental. [Format reference](SKILL.md#formats)
+
+## License
+
+- Code and documentation · [MIT License](LICENSE)
+- Pretendard fonts · [SIL Open Font License 1.1](assets/fonts/OFL.txt)
